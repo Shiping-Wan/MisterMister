@@ -13,6 +13,7 @@ repositories {
 
 dependencies {
     implementation 'org.apache.commons:commons-text'
+    implementation 'org.apache.commons:commons-lang3:3.12.0'
     implementation project(':utilities')
     //MQTT dependency
     implementation 'org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.2.5'

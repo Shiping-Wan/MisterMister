@@ -1,47 +1,41 @@
-<script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
-</script>
-
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
-
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-    </div>
-  </header>
-
-  <main>
-    <TheWelcome />
-  </main>
+  <div>
+    <h1>MQTT Data Viewer</h1>
+    <p>{{ message }}</p>
+  </div>
 </template>
 
-<style scoped>
-header {
-  line-height: 1.5;
-}
+<script>
+export default {
+  data() {
+    return {
+      message: 'Waiting for data...',
+      socket: null
+    };
+  },
+  mounted() {
+    this.socket = new WebSocket('ws://localhost:8080/ws');
 
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
-}
+    this.socket.onopen = () => {
+      console.log('WebSocket connected');
+    };
 
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
+    this.socket.onmessage = (event) => {
+      this.message = event.data;
+    };
+
+    this.socket.onerror = (error) => {
+      console.error('WebSocket error:', error);
+    };
+
+    this.socket.onclose = () => {
+      console.log('WebSocket closed');
+    };
+  },
+  beforeUnmount() {
+    if (this.socket) {
+      this.socket.close();
+    }
   }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
-}
-</style>
+};
+</script>

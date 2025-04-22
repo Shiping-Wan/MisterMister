@@ -3,22 +3,25 @@
 
 TFT_eSPI tft;
 
-void setup() {
-    Serial.begin(115200);
-    tft.begin();
+void setUpDisplay() {
+  tft.begin();
     tft.fillScreen(TFT_BLACK);
     tft.setRotation(3);
-
-    Serial.println();
     tft.setTextSize(2);
-    tft.setCursor((320 - tft.textWidth("Connecting to Wi-Fi..")) / 2, 120);
-    tft.print("Connecting to Wi-Fi..");
+    tft.setTextWrap(true);
+}
 
-    setupWifi();
+void setUpWifi() {
+    String connectingWiFiMessage = String("Connecting to Wi-Fi'") + ssid + "'...";
+    wioPrintCenter(connectingWiFiMessage);
+    connectToWifi();
+    wioPrintCenter("Connected!");
+}
 
-    tft.fillScreen(TFT_BLACK);
-    tft.setCursor((320 - tft.textWidth("Connected!")) / 2, 120);
-    tft.print("Connected!");
+void setup() {
+    Serial.begin(115200);
+    setUpDisplay();
+    setUpWifi();
 
     client.setServer(mqttServer, 1883);
     client.setCallback(callback);

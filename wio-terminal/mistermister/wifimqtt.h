@@ -13,14 +13,17 @@ extern const char* ssid;
 extern const char* password;
 extern const char* mqttServer;
 
+extern const int screenHeight;
+extern const int screenWidth;
+
 extern const char* TOPIC_PUB_TEMP;
 extern const char* TOPIC_PUB_HUMIDITY;
 extern const char* TOPIC_SUB_HUMID_TOGGLE;
 
 extern bool mqttConnected;
 
-extern void setupWifi();
-
+extern void connectToWifi();
+extern void wioPrintCenter(String text, bool willClearScreen = true);
 extern void setupMqtt();
 extern void callback(char* topic, byte* payload, unsigned int length);
 

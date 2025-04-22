@@ -9,32 +9,34 @@ WiFiClient wioClient;
 PubSubClient client(wioClient);
 
 //Network Login & MQTT Broker URL
-const char* ssid = "Sebastian";           // WiFi Name
-const char* password = "tntanitt7vjce";   // WiFi Password
-const char* mqttServer = "test.mosquitto.org";  // MQTT Broker URL
+const char* ssid = "Stardew";           // WiFi Name
+const char* password = "Junimoes";   // WiFi Password
+const char* mqttServer = "test.mosquitto.org";  // MQTT Broker 
 
 //Topics
 const char* TOPIC_PUB_TEMP = "mistermister/topic/temperature";
 const char* TOPIC_PUB_HUMIDITY = "mistermister/topic/humidity";
 const char* TOPIC_SUB_HUMID_TOGGLE = "mistermister/topic/humidtoggle";
 
+//LCD Screen measurements
+const int screenWidth = 320;
+const int screenHeight = 240;
+
 bool mqttConnected = false;
  
-void setupWifi() {
+void connectToWifi() {
   delay(10);
 
-  WiFi.begin(ssid, password);  // Connecting WiFi
+  WiFi.begin(ssid, password);  // Start trying to connect to WiFi on a new thread
  
-  while (WiFi.status() != WL_CONNECTED) {
+  while (WiFi.status() != WL_CONNECTED) {  // Wait until connection is successful
     delay(500);
-    Serial.print(".");
+    Serial.print("Connecting to WiFi.");
   }
+   Serial.println("\nWiFi connected");
  
-  Serial.println("");
-  Serial.println("WiFi connected");
- 
-  Serial.println("IP address: ");
-  Serial.println(WiFi.localIP());  // Display Local IP Address
+  Serial.println("This device's local IP address: ");
+  Serial.println(WiFi.localIP()); 
 }
 
 void setupMqtt() {
@@ -69,6 +71,12 @@ void setupMqtt() {
       }
     }
   }
+
+void wioPrintCenter(String text, bool willClearScreen) {
+  if (willClearScreen) tft.fillScreen(TFT_BLACK);
+  tft.setCursor((screenHeight - tft.textWidth(text)) / 2, screenWidth / 2);
+  tft.print(text);
+}
  
 void callback(char* topic, byte* payload, unsigned int length) {
   Serial.print("Message arrived [");

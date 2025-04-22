@@ -4,27 +4,38 @@
 #include "rpcWiFi.h"
 #include "PubSubClient.h"
 #include "TFT_eSPI.h"
+#include "Grove_Temperature_And_Humidity_Sensor.h"
     
 extern WiFiClient wioClient;
 extern PubSubClient client;
 extern TFT_eSPI tft;
 
-extern const char* ssid;
-extern const char* password;
-extern const char* mqttServer;
+// Wifi
+extern const char* SSID;
+extern const char* WIFI_PASSWORD;
 
-extern const int screenHeight;
-extern const int screenWidth;
+//MQTT
+extern const char* MQTT_SERVER;
+extern const char* TOPIC_TEMP;
+extern const char* TOPIC_HUMIDITY;
+extern const char* TOPIC_TOGGLE;
+extern const char* CLIENT_ID;
 
-extern const char* TOPIC_PUB_TEMP;
-extern const char* TOPIC_PUB_HUMIDITY;
-extern const char* TOPIC_SUB_HUMID_TOGGLE;
+//Sensors
+extern DHT climateSensor;
 
-extern bool mqttConnected;
+//Display
+extern const int SCREEN_HEIGHT;
+extern const int SCREEN_WIDTH;
+extern const int TEMP_X;
+extern const int TEMP_Y;
+extern const int HUMIDITY_X;
+extern const int HUMIDITY_Y;
+extern const int LINE_Y;
 
 extern void connectToWifi();
 extern void wioPrintCenter(String text, bool willClearScreen = true);
-extern void setupMqtt();
+extern int connectToMQTT();
 extern void callback(char* topic, byte* payload, unsigned int length);
 
 #endif

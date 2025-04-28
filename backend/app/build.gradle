@@ -4,6 +4,9 @@
 
 plugins {
     id 'buildlogic.java-application-conventions'
+    id 'java'
+    id 'war'
+    id 'org.gretty' version '4.1.0'
 }
 
 repositories {
@@ -12,11 +15,20 @@ repositories {
 }
 
 dependencies {
+    implementation 'com.hivemq:hivemq-mqtt-client:+'
     implementation 'org.apache.commons:commons-text'
     implementation 'org.apache.commons:commons-lang3:3.12.0'
     implementation project(':utilities')
-    //MQTT dependency
-    implementation 'org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.2.5'
+
+    // Jetty core server
+    implementation 'org.eclipse.jetty:jetty-server:11.0.25'
+
+    // Jetty WebSocket server
+    implementation 'org.eclipse.jetty.websocket:websocket-jakarta-server:11.0.25'
+
+    // Jetty servlet (needed for WebSocket handshake)
+    implementation 'org.eclipse.jetty:jetty-servlet:11.0.25'
+
     //Google java library (apparently giga useful)
     implementation mylibs.guava
 
@@ -42,4 +54,10 @@ application {
 tasks.named('test') {
     // Use JUnit Platform for unit tests.
     useJUnitPlatform()
+}
+
+gretty {
+    httpPort = 8080
+    contextPath = '/'
+    servletContainer = 'jetty11' // or 'jetty11', 'jetty10' if needed
 }

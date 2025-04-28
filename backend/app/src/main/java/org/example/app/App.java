@@ -3,19 +3,25 @@
  */
 package org.example.app;
 
-import org.example.list.LinkedList;
-
-import static org.example.utilities.StringUtils.join;
-import static org.example.utilities.StringUtils.split;
-import static org.example.app.MessageUtils.getMessage;
-
-import org.apache.commons.text.WordUtils;
-
 public class App {
     public static void main(String[] args) {
-        LinkedList tokens;
-        tokens = split(getMessage());
-        String result = join(tokens);
-        System.out.println(WordUtils.capitalize(result));
+        new Thread(() -> {
+        try {
+            WebSocketServer server = new WebSocketServer();
+        } catch (Exception e) {
+            System.out.println("WebSocket server failed to start: " + e.getMessage());
+        }
+        }).start();
+
+        new Thread(() -> {
+            try {
+        MQTTSubscriber subscriber = new MQTTSubscriber();
+        } catch (Exception e) {
+            System.out.println("Subscriber failed");
+        }
+        }).start();
+        
+        MQTTPublisher publisher = new MQTTPublisher();
+        
     }
 }

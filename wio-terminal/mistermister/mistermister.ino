@@ -1,11 +1,75 @@
 #include "wifimqtt.h"
+#include "TFT_eSPI.h"
+
+TFT_eSPI tft;
+
+void setUpDisplay() {
+  tft.begin();
+  tft.fillScreen(TFT_BLACK);
+  tft.setRotation(3);
+  tft.setTextSize(2);
+  tft.setTextWrap(true);
+}
+
+void setUpWifi() {
+    String connectingWiFiMessage = String("Connecting to Wi-Fi'") + SSID + "'...";
+    wioPrintCenter(connectingWiFiMessage);
+    connectToWifi();
+    wioPrintCenter("Connected!");
+}
+
+void setUpMQTT() {
+  wioPrintCenter("Connecting to MQTT broker...");
+  client.setServer(MQTT_SERVER, 1883);
+  client.setCallback(callback);
+  int attempts = connectToMQTT();   // Try to connect to the broker, get # of attempts returned.
+  wioPrintCenter("Connected in " + String(attempts) + " attempts.");
+  delay(1000);
+}
 
 void setup() {
-  Serial.begin(115200);   
-  pinMode(SWITCH_PIN, INPUT_PULLUP);
-  pinMode(ATOMIZER_PIN, OUTPUT);
+    Serial.begin(115200);
+
+    pinMode(SWITCH_PIN, INPUT_PULLUP);
+    pinMode(ATOMIZER_PIN, OUTPUT);
+
+    setUpDisplay();
+    setUpWifi();
+    setUpMQTT();
+    climateSensor.begin();
+    tft.fillScreen(TFT_BLACK);
+    tft.drawLine(0, LINE_Y, SCREEN_WIDTH, LINE_Y, TFT_WHITE);
+}
+
+void updateTemp(float temp) {
+  String info = "Temperature: " + String(temp);
+  tft.drawString(info, TEMP_X, TEMP_Y);
+}
+
+void updateHumidity(int humidity) {
+  String info = "   Humidity: " + String(humidity);
+  tft.drawString(info, HUMIDITY_X, HUMIDITY_Y);
 }
 
 void loop() {
-  digitalWrite(ATOMIZER_PIN, digitalRead(SWITCH_PIN));
+    //READINGS
+    float temp = climateSensor.readTemperature();
+    int humidity = climateSensor.readHumidity();
+
+    digitalWrite(ATOMIZER_PIN, digitalRead(SWITCH_PIN));
+
+    updateTemp(temp);
+    updateHumidity(humidity);
+    client.publish("mistermister/topic/test", "Works");
+    client.publish(TOPIC_TEMP, String(temp).c_str());
+    client.publish(TOPIC_HUMIDITY, String(humidity).c_str());
+
+
+    if (!client.connected()) {
+        Serial.println("Lost MQTT Connection. Attempting to reconnect.");
+        wioPrintCenter("Lost MQTT Connection.");
+        delay(1000);
+        setUpMQTT();
+    }
+    client.loop();      // Allows client to process incoming payloads and maintain connection to the server.
 }

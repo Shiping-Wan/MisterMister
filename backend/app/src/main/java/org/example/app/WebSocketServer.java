@@ -23,6 +23,7 @@ public class WebSocketServer {
         // Register the WebSocket endpoint
         JakartaWebSocketServletContainerInitializer.configure(contextManager, (ServletContext servletContext, jakarta.websocket.server.ServerContainer wsContainer) -> {
             try {
+                wsContainer.setDefaultMaxSessionIdleTimeout(600000000); // To prevent websocket from timing out (closing)
                 wsContainer.addEndpoint(WebSocketEndpoint.class);
             } catch (DeploymentException e) {
                 throw new RuntimeException(e);

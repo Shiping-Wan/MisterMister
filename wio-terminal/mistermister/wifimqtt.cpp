@@ -1,74 +1,75 @@
 #include "wifimqtt.h"
-
 #include <rpcWiFi.h>
 #include "TFT_eSPI.h"
 #include <PubSubClient.h>
+#include "Grove_Temperature_And_Humidity_Sensor.h"
  
 //Creating connection objects
 WiFiClient wioClient;
 PubSubClient client(wioClient);
 
-//Network Login & MQTT Broker URL
-const char* ssid = "Sebastian";           // WiFi Name
-const char* password = "tntanitt7vjce";   // WiFi Password
-const char* mqttServer = "test.mosquitto.org";  // MQTT Broker URL
+//Wifi
+const char* SSID = "Stardew";           // WiFi Name
+const char* WIFI_PASSWORD = "Junimoes";   // WiFi Password
 
-//Topics
-const char* TOPIC_PUB_TEMP = "mistermister/topic/temperature";
-const char* TOPIC_PUB_HUMIDITY = "mistermister/topic/humidity";
-const char* TOPIC_SUB_HUMID_TOGGLE = "mistermister/topic/humidtoggle";
+//MQTT
+const char* MQTT_SERVER = "test.mosquitto.org";
+const char* TOPIC_TEMP = "mistermister/topic/temperature";
+const char* TOPIC_HUMIDITY = "mistermister/topic/humidity";
+const char* TOPIC_TOGGLE = "mistermister/topic/toggle";
+const char* CLIENT_ID = "wioTerminalGroup1";
 
-bool mqttConnected = false;
+//Sensors
+DHT climateSensor(A0, DHT11); //A0 is the pin and DHT11 is the type of sensor.
+
+//Screen
+const int SCREEN_WIDTH = 320;
+const int SCREEN_HEIGHT = 240;
+const int TEMP_X = 10;
+const int TEMP_Y = 10;
+const int HUMIDITY_X = 10;
+const int HUMIDITY_Y = tft.fontHeight() + TEMP_Y + 10;
+const int LINE_Y = HUMIDITY_Y + 20;
  
-void setupWifi() {
+void connectToWifi() {
   delay(10);
 
-  WiFi.begin(ssid, password);  // Connecting WiFi
+  WiFi.begin(SSID, WIFI_PASSWORD);  // Start trying to connect to WiFi (on a new thread ?)
  
-  while (WiFi.status() != WL_CONNECTED) {
+  Serial.println("Connecting to WiFi.");
+  while (WiFi.status() != WL_CONNECTED) {  // Wait until connection is successful
     delay(500);
-    Serial.print(".");
+    Serial.println("GOES IN HERE");
   }
+   Serial.println("WiFi connected.");
  
-  Serial.println("");
-  Serial.println("WiFi connected");
- 
-  Serial.println("IP address: ");
-  Serial.println(WiFi.localIP());  // Display Local IP Address
+  Serial.println("This device's local IP address: ");
+  Serial.println(WiFi.localIP()); 
 }
 
-void setupMqtt() {
-    // Loop until we're reconnected
-    while (!client.connected()) {
-      Serial.print("Attempting MQTT connection...");
-      
-      // Create a random client ID
-      String clientId = "mmwioterminal";
-      clientId += String(random(0xffff), HEX);
-      
-      // Attempt to connect
-      if (client.connect(clientId.c_str())) {
-        Serial.println("connected");
-        
-        // Once connected, publish connection message
-        client.publish("mistermister/topic/test", "Wio Terminal Connected :)");
-        
-        //Subscribing
-        client.subscribe("mistermister/topic/temperature");
-        client.subscribe("mistermister/topic/humidity");
-
-        mqttConnected = true;
-
-      } else {
-        mqttConnected = false;
-        Serial.print("failed, rc=");
-        Serial.print(client.state());
-        Serial.println(" try again in 5 seconds");
-        // Wait 5 seconds before retrying
-        delay(5000);
-      }
-    }
+int connectToMQTT() {
+  // Loop until we're connected
+  Serial.println("Attempting MQTT connection...");
+  int attempts = 1;
+  while (!client.connect(CLIENT_ID)) {       // connect() attempts to connect, but also returns a boolean. Can hence be cleverly used this way.
+    
+    Serial.println("Failed attempt #" + String(attempts));
+    Serial.print("State value: ");
+    Serial.println(client.state());
+    Serial.println("Trying again.");
+    delay(500);
+    attempts += 1;
   }
+  Serial.println("MQTT Connection established in " + String(attempts) + " attempt(s).");
+
+  return attempts;
+}
+
+void wioPrintCenter(String text, bool willClearScreen) {      // willClearScreen defaults to true. See header file. (.h)
+  if (willClearScreen) tft.fillScreen(TFT_BLACK);
+  tft.setCursor((SCREEN_WIDTH - tft.textWidth(text)) / 2, SCREEN_HEIGHT / 2);
+  tft.print(text);
+}
  
 void callback(char* topic, byte* payload, unsigned int length) {
   Serial.print("Message arrived [");

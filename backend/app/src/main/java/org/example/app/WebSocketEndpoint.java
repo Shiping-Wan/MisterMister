@@ -8,6 +8,7 @@ import jakarta.websocket.OnMessage;
 import jakarta.websocket.OnOpen;
 import jakarta.websocket.Session;
 import jakarta.websocket.server.ServerEndpoint;
+import org.json.JSONObject;
 
 @ServerEndpoint(value = "/ws")
 public class WebSocketEndpoint {
@@ -32,11 +33,32 @@ public class WebSocketEndpoint {
         System.out.println("Disconnected: " + session.getId());
     }
 
-    public static void forwardMessage(String message) {
+    public static void forwardMessage(String topic, String payload) {
         for (Session session : sessions) {
             if (session.isOpen()) {
+                String message = buildJSONLikeString(topic, payload);
                 session.getAsyncRemote().sendText(message);
             }
         }
+    }
+
+    private static String buildJSONLikeString(String topic, String payload) {
+        topic = parseTopic(topic);
+        String jsonMessage = new JSONObject()
+                            .put("topic", topic)
+                            .put("message", payload)
+                            .toString();
+        return jsonMessage; 
+    }
+
+    private static String parseTopic(String topic) {
+        int i = topic.length() - 1;
+        char slash = '/';
+        
+        while (!(Character.compare(topic.charAt(i), slash) == 0)){
+            i--;
+        }
+        
+        return topic.substring(i + 1);
     }
 }

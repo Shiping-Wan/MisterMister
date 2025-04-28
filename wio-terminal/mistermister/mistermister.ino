@@ -3,39 +3,67 @@
 
 TFT_eSPI tft;
 
+void setUpDisplay() {
+  tft.begin();
+  tft.fillScreen(TFT_BLACK);
+  tft.setRotation(3);
+  tft.setTextSize(2);
+  tft.setTextWrap(true);
+}
+
+void setUpWifi() {
+    String connectingWiFiMessage = String("Connecting to Wi-Fi'") + SSID + "'...";
+    wioPrintCenter(connectingWiFiMessage);
+    connectToWifi();
+    wioPrintCenter("Connected!");
+}
+
+void setUpMQTT() {
+  wioPrintCenter("Connecting to MQTT broker...");
+  client.setServer(MQTT_SERVER, 1883);
+  client.setCallback(callback);
+  int attempts = connectToMQTT();   // Try to connect to the broker, get # of attempts returned.
+  wioPrintCenter("Connected in " + String(attempts) + " attempts.");
+  delay(1000);
+}
+
 void setup() {
     Serial.begin(115200);
-    tft.begin();
+    setUpDisplay();
+    setUpWifi();
+    setUpMQTT();
+    climateSensor.begin();
     tft.fillScreen(TFT_BLACK);
-    tft.setRotation(3);
+    tft.drawLine(0, LINE_Y, SCREEN_WIDTH, LINE_Y, TFT_WHITE);
+}
 
-    Serial.println();
-    tft.setTextSize(2);
-    tft.setCursor((320 - tft.textWidth("Connecting to Wi-Fi..")) / 2, 120);
-    tft.print("Connecting to Wi-Fi..");
+void updateTemp(float temp) {
+  String info = "Temperature: " + String(temp);
+  tft.drawString(info, TEMP_X, TEMP_Y);
+}
 
-    setupWifi();
-
-    tft.fillScreen(TFT_BLACK);
-    tft.setCursor((320 - tft.textWidth("Connected!")) / 2, 120);
-    tft.print("Connected!");
-
-    client.setServer(mqttServer, 1883);
-    client.setCallback(callback);
+void updateHumidity(int humidity) {
+  String info = "   Humidity: " + String(humidity);
+  tft.drawString(info, HUMIDITY_X, HUMIDITY_Y);
 }
 
 void loop() {
     //READINGS
-    float tempReading; //Will implement when time
-    int humidReading; //Will implement when time
+    float temp = climateSensor.readTemperature();
+    int humidity = climateSensor.readHumidity();
 
+    updateTemp(temp);
+    updateHumidity(humidity);
+    client.publish("mistermister/topic/test", "Works");
+    client.publish(TOPIC_TEMP, String(temp).c_str());
+    client.publish(TOPIC_HUMIDITY, String(humidity).c_str());
+    
+    
     if (!client.connected()) {
-        setupMqtt();
+        Serial.println("Lost MQTT Connection. Attempting to reconnect.");
+        wioPrintCenter("Lost MQTT Connection.");
+        delay(1000);
+        setUpMQTT();
     }
-    client.loop();
-
-    if (mqttConnected) {
-        client.publish(TOPIC_PUB_TEMP, String(tempReading).c_str());
-        client.publish(TOPIC_PUB_HUMIDITY, String(humidReading).c_str());
-    }
+    client.loop();      // Allows client to process incoming payloads and maintain connection to the server.
 }

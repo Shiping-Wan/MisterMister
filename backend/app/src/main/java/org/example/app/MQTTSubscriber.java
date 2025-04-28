@@ -26,7 +26,9 @@ public class MQTTSubscriber {
             System.out.println("Successfully connected!"); 
 
             try {
-                blockingClient.subscribeWith().topicFilter("test/test/test").send(); 
+                blockingClient.subscribeWith().topicFilter("mistermister/topic/humidity").send(); 
+                blockingClient.subscribeWith().topicFilter("mistermister/topic/temperature").send();
+                blockingClient.subscribeWith().topicFilter("mistermister/topic/boundary").send();
             } catch (final Exception e) {
                 System.out.println("Error while subscribing!"); 
                 throw e; 
@@ -35,9 +37,10 @@ public class MQTTSubscriber {
 
             while (true) { 
                 final Mqtt5Publish publish = publishes.receive(); 
-                String subMsg = new String(publish.getPayloadAsBytes(), UTF_8);
-                System.out.println("Received publish with payload: " + subMsg);
-                WebSocketEndpoint.forwardMessage(subMsg);
+                String topic = publish.getTopic().toString();
+                String payload = new String(publish.getPayloadAsBytes(), UTF_8);
+                System.out.println("Received payload from topic " + topic + ": " + payload);
+                WebSocketEndpoint.forwardMessage(topic, payload); // e.g. "{topic: temperature, value: 23}"
             }
         }
     }

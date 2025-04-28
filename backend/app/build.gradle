@@ -32,6 +32,9 @@ dependencies {
     //Google java library (apparently giga useful)
     implementation mylibs.guava
 
+    //JSON (for building JSON-like strings)
+    implementation 'org.json:json:20250107'   
+     
     testImplementation mylibs.junit.jupiter
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }

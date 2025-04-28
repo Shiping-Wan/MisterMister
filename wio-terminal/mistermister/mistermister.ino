@@ -29,6 +29,10 @@ void setUpMQTT() {
 
 void setup() {
     Serial.begin(115200);
+
+    pinMode(SWITCH_PIN, INPUT_PULLUP);
+    pinMode(ATOMIZER_PIN, OUTPUT);
+
     setUpDisplay();
     setUpWifi();
     setUpMQTT();
@@ -52,13 +56,15 @@ void loop() {
     float temp = climateSensor.readTemperature();
     int humidity = climateSensor.readHumidity();
 
+    digitalWrite(ATOMIZER_PIN, digitalRead(SWITCH_PIN));
+
     updateTemp(temp);
     updateHumidity(humidity);
     client.publish("mistermister/topic/test", "Works");
     client.publish(TOPIC_TEMP, String(temp).c_str());
     client.publish(TOPIC_HUMIDITY, String(humidity).c_str());
-    
-    
+
+
     if (!client.connected()) {
         Serial.println("Lost MQTT Connection. Attempting to reconnect.");
         wioPrintCenter("Lost MQTT Connection.");

@@ -5,7 +5,7 @@
 #include "PubSubClient.h"
 #include "TFT_eSPI.h"
 #include "Grove_Temperature_And_Humidity_Sensor.h"
-    
+
 extern WiFiClient wioClient;
 extern PubSubClient client;
 extern TFT_eSPI tft;
@@ -23,6 +23,8 @@ extern const char* CLIENT_ID;
 
 //Sensors
 extern DHT climateSensor;
+extern const int ATOMIZER_PIN;
+extern const int SWITCH_PIN;
 
 //Display
 extern const int SCREEN_HEIGHT;

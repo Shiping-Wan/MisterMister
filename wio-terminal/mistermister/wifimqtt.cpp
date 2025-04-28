@@ -3,7 +3,7 @@
 #include "TFT_eSPI.h"
 #include <PubSubClient.h>
 #include "Grove_Temperature_And_Humidity_Sensor.h"
- 
+
 //Creating connection objects
 WiFiClient wioClient;
 PubSubClient client(wioClient);
@@ -21,6 +21,8 @@ const char* CLIENT_ID = "wioTerminalGroup1";
 
 //Sensors
 DHT climateSensor(A0, DHT11); //A0 is the pin and DHT11 is the type of sensor.
+const int SWITCH_PIN = 2;   // D2
+const int ATOMIZER_PIN = 8; // D0
 
 //Screen
 const int SCREEN_WIDTH = 320;
@@ -30,21 +32,21 @@ const int TEMP_Y = 10;
 const int HUMIDITY_X = 10;
 const int HUMIDITY_Y = tft.fontHeight() + TEMP_Y + 10;
 const int LINE_Y = HUMIDITY_Y + 20;
- 
+
 void connectToWifi() {
   delay(10);
 
   WiFi.begin(SSID, WIFI_PASSWORD);  // Start trying to connect to WiFi (on a new thread ?)
- 
+
   Serial.println("Connecting to WiFi.");
   while (WiFi.status() != WL_CONNECTED) {  // Wait until connection is successful
     delay(500);
     Serial.println("GOES IN HERE");
   }
    Serial.println("WiFi connected.");
- 
+
   Serial.println("This device's local IP address: ");
-  Serial.println(WiFi.localIP()); 
+  Serial.println(WiFi.localIP());
 }
 
 int connectToMQTT() {
@@ -52,7 +54,7 @@ int connectToMQTT() {
   Serial.println("Attempting MQTT connection...");
   int attempts = 1;
   while (!client.connect(CLIENT_ID)) {       // connect() attempts to connect, but also returns a boolean. Can hence be cleverly used this way.
-    
+
     Serial.println("Failed attempt #" + String(attempts));
     Serial.print("State value: ");
     Serial.println(client.state());

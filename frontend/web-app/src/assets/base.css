@@ -21,6 +21,12 @@
   --color-warning: #FBC02D;
   --color-error: #E53835;
   --color-success: #2E7D31;
+
+  /* Icon colors */
+  --color-temperature: rgb(255, 0, 0);
+  --color-temperature-glow: rgba(255, 0, 0, 0.3);
+  --color-humidity: rgb(81, 206, 255);
+  --color-humidity-glow: rgba(81, 206, 255, 0.5);
 }
 
 /* semantic color variables for this project */

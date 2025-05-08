@@ -50,11 +50,11 @@ defineProps({
 /* filter was generated using a website to get the desired color on the icons */
 #temperatureIcon {
   margin-left: -100px;    /* Temperature .svg file has more whitespace to the left */
-  filter: invert(12%) sepia(93%) saturate(7147%) hue-rotate(358deg) brightness(93%) contrast(116%) drop-shadow(0px 10px 14px rgba(255, 0, 0, 0.3));
+  filter: invert(12%) sepia(93%) saturate(7147%) hue-rotate(358deg) brightness(93%) contrast(116%) drop-shadow(0px 10px 14px var(--color-temperature-glow));
 }
 
 #humidityIcon {
-  filter: invert(80%) sepia(33%) saturate(645%) hue-rotate(166deg) brightness(93%) contrast(98%) drop-shadow(0px 10px 14px rgba(81, 206, 255, 0.5));
+  filter: invert(80%) sepia(33%) saturate(645%) hue-rotate(166deg) brightness(93%) contrast(98%) drop-shadow(0px 10px 14px var(--color-humidity-glow));
 }
 
 h2 {

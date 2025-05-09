@@ -5,7 +5,7 @@
 
 <template>
 <div class="cardContainer">
-    <Card v-for="topic in topics" :topic="topic"/> 
+    <Card v-for="topic in topics" :topic="topic"/> /* vue for-each loop that creates one Card component for each topic stored in the topics array in store.ts */
 </div>
 </template>
 

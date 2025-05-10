@@ -7,12 +7,10 @@ before_script:
   - ./setup-build-env.sh
  
 stages:
-  - build-gradle
-  - build-wio
-  - build-vue
+  - build
  
 build-gradle:
-  stage: build-gradle
+  stage: build
   tags:
     - docker
   script: 
@@ -27,7 +25,7 @@ build-gradle:
       - build
  
 build-wio:
-  stage: build-wio
+  stage: build
   tags: 
     - docker
   script: 
@@ -37,7 +35,7 @@ build-wio:
     - arduino-cli compile --fqbn Seeeduino:samd:seeed_wio_terminal
  
 build-vue:
-  stage: build-vue
+  stage: build
   tags:
     - docker
   cache:

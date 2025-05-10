@@ -12,7 +12,7 @@ stages:
   - build-vue
  
 build-gradle:
-  stage: build
+  stage: build-gradle
   script: 
     - gradle --no-daemon --build-cache assemble
   cache:
@@ -25,7 +25,7 @@ build-gradle:
       - build
  
 build-wio:
-  stage: build
+  stage: build-wio
   tags: 
     - docker
   script: 
@@ -35,7 +35,7 @@ build-wio:
     - arduino-cli compile --fqbn Seeeduino:samd:seeed_wio_terminal
  
 build-vue:
-  stage: build
+  stage: build-vue
   tags:
     - docker
   cache:

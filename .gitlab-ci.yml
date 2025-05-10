@@ -13,6 +13,8 @@ stages:
  
 build-gradle:
   stage: build-gradle
+  tags:
+    - docker
   script: 
     - gradle --no-daemon --build-cache assemble
   cache:

@@ -1,10 +1,10 @@
 image: gradle:alpine
  
 before_script:
-  - echo "CI Debug:" ##Start Debug
+  - apk add --no-cache bash ##Start debug
+  - echo "Debug info:"
   - pwd
   - ls -la
-  - file setup-build-env.sh
   - head -n 5 setup-build-env.sh
   - chmod +x setup-build-env.sh
   - ./setup-build-env.sh ##End debug

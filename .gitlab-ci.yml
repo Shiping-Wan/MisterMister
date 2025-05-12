@@ -1,11 +1,5 @@
 image: ubuntu:latest
 
-before_script:
-  - GRADLE_USER_HOME="$(pwd)/.gradle"
-  - export GRADLE_USER_HOME
-  - chmod +x setup-build-env.sh
-  - ./setup-build-env.sh
-
 stages:
   - build
  
@@ -15,7 +9,7 @@ build-gradle:
     - docker
   script:
     - cd backend
-    - chmod +x ./gradle
+    - chmod +x gradlew
     - gradlew --build-cache assemble
   cache:
     key:
@@ -30,7 +24,9 @@ build-wio:
   stage: build
   tags: 
     - docker
-  script: 
+  script:
+    - chmod +x setup-build-env.sh
+    - ./setup-build-env.sh
     - export PATH=$PATH:/root/bin
     - pwd
     - cd wio-terminal/mistermister

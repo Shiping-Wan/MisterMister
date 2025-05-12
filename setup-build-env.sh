@@ -26,8 +26,8 @@ arduino-cli core update-index --config-file .arduino-cli.yaml
 arduino-cli core install Seeeduino:samd --config-file .arduino-cli.yaml
  
 arduino-cli lib install "TFT_eSPI"
-arduino-cli lib install "Seeed_Arduino_rpcUnified"
-arduino-cli lib install "Seeed_Arduino_rpcWiFi@1.1.0"
+arduino-cli lib install "Seeed Arduino rpcUnified"
+arduino-cli lib install "Seeed Arduino rpcWiFi@1.1.0"
 arduino-cli lib install "pubsubclient@2.8"
-arduino-cli lib install "Grove_Temperature_And_Humidity_Sensor@2.0.2"
+arduino-cli lib install "Grove Temperature And Humidity Sensor@2.0.2"
 arduino-cli lib install "Seeed_Arduino_mbedtls@3.0.2"

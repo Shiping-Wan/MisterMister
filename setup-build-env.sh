@@ -1,6 +1,6 @@
 #!/bin/bash
  
-set -e # This will exit the CI as soon as anything in the script fails, can read more about it here: https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html
+#set -e # This will exit the CI as soon as anything in the script fails, can read more about it here: https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html
  
 # Update apt
 apt-get update

@@ -36,6 +36,7 @@ build-wio:
  
 build-vue:
   stage: build
+  image: node:18
   tags:
     - docker
   cache:
@@ -43,5 +44,6 @@ build-vue:
     paths:
       - node_modules/
   script:
+    - cd frontend
     - npm install --progress=false
     - npm run build

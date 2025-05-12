@@ -9,8 +9,7 @@ build-gradle:
     - docker
   script:
     - cd backend
-    - chmod +x gradlew
-    - gradlew --build-cache assemble
+    - ./gradlew
   cache:
     key:
       files:

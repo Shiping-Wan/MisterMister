@@ -5,11 +5,13 @@ stages:
  
 build-gradle:
   stage: build
+  image: gradle:latest
   tags:
     - docker
   script:
     - cd backend
-    - ./gradlew
+    - chmod +x ./gradlew
+    - ./gradlew build
   cache:
     key:
       files:

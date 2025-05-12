@@ -44,6 +44,6 @@ build-vue:
     paths:
       - node_modules/
   script:
-    - cd frontend
+    - cd frontend/web-app
     - npm install --progress=false
     - npm run build

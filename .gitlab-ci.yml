@@ -13,13 +13,10 @@ build-gradle:
     - chmod +x ./gradlew
     - ./gradlew build
   cache:
-    key:
-      files:
-        - build.gradle
-        - settings.gradle
+    key: ${CI_COMMIT_REF_SLUG}
     paths:
-      - .gradle
-      - build
+      - .gradle/wrapper/
+      - .gradle/caches/
  
 build-wio:
   stage: build

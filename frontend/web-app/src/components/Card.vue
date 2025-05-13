@@ -20,7 +20,7 @@ defineProps({
 <style>
 .card {
   height: 200px;
-  min-width: 380px;
+  min-width: 420px;
   max-width: 500px;
   margin: 20px;
   box-shadow: -10px 10px 16px rgba(0, 0, 0, 0.2);
@@ -49,7 +49,7 @@ defineProps({
 
 /* filter was generated using a website to get the desired color on the icons */
 #temperatureIcon {
-  margin-left: -100px;    /* Temperature .svg file has more whitespace to the left */
+  margin-left: -50px;    /* Temperature .svg file has more whitespace to the left */
   filter: invert(12%) sepia(93%) saturate(7147%) hue-rotate(358deg) brightness(93%) contrast(116%) drop-shadow(0px 10px 14px var(--color-temperature-glow));
 }
 

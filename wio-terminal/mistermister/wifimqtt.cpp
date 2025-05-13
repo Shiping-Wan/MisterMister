@@ -9,11 +9,11 @@ WiFiClient wioClient;
 PubSubClient client(wioClient);
 
 //Wifi
-const char* SSID = "Stardew";           // WiFi Name
-const char* WIFI_PASSWORD = "Junimoes";   // WiFi Password
+const char* SSID = "Redmi Note 13 Pro+ 5G";           // WiFi Name
+const char* WIFI_PASSWORD = "ifv89tqeihytzcc";   // WiFi Password
 
 //MQTT
-const char* MQTT_SERVER = "test.mosquitto.org";
+const char* MQTT_SERVER = "broker.emqx.io";
 const char* TOPIC_TEMP = "mistermister/topic/temperature";
 const char* TOPIC_HUMIDITY = "mistermister/topic/humidity";
 const char* TOPIC_TOGGLE = "mistermister/topic/toggle";
@@ -22,7 +22,7 @@ const char* CLIENT_ID = "wioTerminalGroup1";
 //Sensors
 DHT climateSensor(A0, DHT11); //A0 is the pin and DHT11 is the type of sensor.
 const int SWITCH_PIN = 2;   // D2
-const int ATOMIZER_PIN = 8; // D0
+const int ATOMIZER_PIN = 8; // D8
 
 //Screen
 const int SCREEN_WIDTH = 320;
@@ -41,7 +41,6 @@ void connectToWifi() {
   Serial.println("Connecting to WiFi.");
   while (WiFi.status() != WL_CONNECTED) {  // Wait until connection is successful
     delay(500);
-    Serial.println("GOES IN HERE");
   }
    Serial.println("WiFi connected.");
 

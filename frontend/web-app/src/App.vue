@@ -1,12 +1,19 @@
 <template>
-<div>
-  <Card topic="temperature"/>
-  <Card topic="humidity"/>
+<div class="dashboard">
+  <h1 id="title">Climate Statistics Dashboard</h1>
+  <CardContainer/>
 </div>
 </template>
 
 
 <script setup>
-import socket from "./helpers/WSClient";
-import Card from "./components/Card.vue";
+import CardContainer from "./components/CardContainer.vue";
+import "./assets/base.css"
 </script>
+
+<style>
+#title {
+  font-weight: bold;
+  padding-left: 30px;
+}
+</style>

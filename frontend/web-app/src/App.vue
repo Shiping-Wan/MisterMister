@@ -9,6 +9,7 @@
 <script setup>
 import CardContainer from "./components/CardContainer.vue";
 import "./assets/base.css"
+import './helpers/WSClient.ts'
 </script>
 
 <style>

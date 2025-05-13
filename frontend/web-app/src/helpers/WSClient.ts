@@ -6,6 +6,7 @@ socket.onopen = () => {
 };
 
 socket.onmessage = (event) => {
+    console.log('Message received');
     const data = JSON.parse(event.data);
     store.changeValue(data.topic, data.message);
 };

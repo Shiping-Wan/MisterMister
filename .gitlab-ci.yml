@@ -1,5 +1,5 @@
-# Set default Docker image to the latest version of Ubuntu
 image: ubuntu:latest
+# The line above sets default Docker image to the latest version of Ubuntu
 
 # Define different stages of the pipeline, we only need "build" for this project
 stages:

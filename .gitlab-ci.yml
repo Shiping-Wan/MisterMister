@@ -1,0 +1,50 @@
+image: ubuntu:latest
+# The line above sets default Docker image to the latest version of Ubuntu
+
+# Define different stages of the pipeline, we only need "build" for this project
+stages:
+  - build
+
+# Job 1
+build-gradle:
+  stage: build
+  image: gradle:latest  # Override the default Docker image and set the Docker image for this job to gradle
+  tags:
+    - docker # Choose to run this job on the runner "docker"
+  script: # Define the commands we wish to run for this specific job
+    - cd backend
+    - chmod +x ./gradlew # Make the shell script "gradlew" executable
+    - ./gradlew build
+  cache:  # Caching to speed up the build because we do not have to download all the dependencies again everytime we build
+          # Documentation: https://docs.gitlab.com/ci/caching/
+    key: ${CI_COMMIT_REF_SLUG} # Make sure caches are unique for every branch to avoid conflicts in cache between branches
+    paths: # Define the folders we wish to cache
+      - .gradle/wrapper/
+      - .gradle/caches/
+
+# Job 2
+build-wio:
+  stage: build
+  tags: 
+    - docker
+  script:
+    - chmod +x setup-build-env.sh # Make the shell script "setup-build-env.sh" executable
+    - ./setup-build-env.sh # Run setup-build-env.sh
+    - export PATH=$PATH:/root/bin # Make everything in /root/bin available by setting the path
+    - cd wio-terminal/mistermister
+    - arduino-cli compile --fqbn Seeeduino:samd:seeed_wio_terminal # To compile the Arduino project
+
+# Job 3
+build-vue:
+  stage: build
+  image: node:18 # Override the default Docker image and set the Docker image for this job to node
+  tags:
+    - docker
+  cache:
+    key: ${CI_COMMIT_REF_SLUG}
+    paths:
+      - node_modules/
+  script:
+    - cd frontend/web-app
+    - npm install --progress=false # The flag reduces the output in the log to make it look cleaner
+    - npm run build

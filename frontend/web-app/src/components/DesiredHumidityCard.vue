@@ -5,7 +5,7 @@ import mqtt from "mqtt";
 // Create reactive variables. Reactive variable updates the UI automatically when the value of the variable changes.
 const humidity = ref("");
 const message = ref("");
-const messageType = ref("")
+const messageType = ref("");
 
 // Publish via 8083 port but subscribe on 1883 port. Port 1883 is for standalone MQTT clients (like our Wio Terminal).
 // Port 8083 is for MQTT over WebSockets. Under the hood, both ports use a different protocol.

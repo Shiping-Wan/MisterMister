@@ -17,12 +17,15 @@ const char* MQTT_SERVER = "broker.emqx.io";
 const char* TOPIC_TEMP = "mistermister/topic/temperature";
 const char* TOPIC_HUMIDITY = "mistermister/topic/humidity";
 const char* TOPIC_TOGGLE = "mistermister/topic/toggle";
+const char* TOPIC_DESIRED = "mistermister/topic/desired";
 const char* CLIENT_ID = "wioTerminalGroup1";
 
 //Sensors
 DHT climateSensor(A0, DHT11); //A0 is the pin and DHT11 is the type of sensor.
 const int SWITCH_PIN = 2;   // D2
 const int ATOMIZER_PIN = 8; // D8
+int desiredHumidity;
+const int DESIRED_HUMIDITY_OFFSET = 5;
 
 //Screen
 const int SCREEN_WIDTH = 320;
@@ -76,7 +79,7 @@ void callback(char* topic, byte* payload, unsigned int length) {
   Serial.print("Message arrived [");
   Serial.print(topic);
   Serial.print("] ");
-  char buff_p[length];
+  char buff_p[length + 1];
   for (int i = 0; i < length; i++) {
     Serial.print((char)payload[i]);
     buff_p[i] = (char)payload[i];
@@ -85,5 +88,9 @@ void callback(char* topic, byte* payload, unsigned int length) {
   Serial.println();
   buff_p[length] = '\0';
   String msg_p = String(buff_p);
+
+  if (strcmp(topic, TOPIC_DESIRED) == 0) {
+    int desiredHumidity = atoi(msg_p.c_str());
+  }
 }
  

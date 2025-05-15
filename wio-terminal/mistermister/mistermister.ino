@@ -25,6 +25,7 @@ void setUpMQTT() {
   int attempts = connectToMQTT();   // Try to connect to the broker, get # of attempts returned.
   wioPrintCenter("Connected in " + String(attempts) + " attempts.");
   client.subscribe(TOPIC_DESIRED);
+  client.subscribe(TOPIC_MODE);
   delay(1000);
 }
 
@@ -73,6 +74,7 @@ void loop() {
 
     updateTemp(temp);
     updateHumidity(humidity);
+    client.publish("mistermister/topic/test", "Works");
     client.publish(TOPIC_TEMP, String(temp).c_str());
     client.publish(TOPIC_HUMIDITY, String(humidity).c_str());
 

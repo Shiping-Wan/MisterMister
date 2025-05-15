@@ -89,5 +89,14 @@ void callback(char* topic, byte* payload, unsigned int length) {
   Serial.println();
   buff_p[length] = '\0';
   String msg_p = String(buff_p);
+  
+  Serial.print(msg_p);
+  if (strcmp(topic, TOPIC_MODE) == 0) { // strcmp - compares two string letter by letter. If the strings are exactly the same , it returns 0 
+    if(msg_p.equalsIgnoreCase("true")) {
+      isAutomatic = true;
+    } else if (msg_p.equalsIgnoreCase("false")){
+      isAutomatic = false;
+    }
+  }
 }
  

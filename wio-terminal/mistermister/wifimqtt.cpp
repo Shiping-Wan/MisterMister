@@ -17,12 +17,14 @@ const char* MQTT_SERVER = "broker.emqx.io";
 const char* TOPIC_TEMP = "mistermister/topic/temperature";
 const char* TOPIC_HUMIDITY = "mistermister/topic/humidity";
 const char* TOPIC_TOGGLE = "mistermister/topic/toggle";
+const char* TOPIC_MODE = "mistermister/topic/mode";
 const char* CLIENT_ID = "wioTerminalGroup1";
 
 //Sensors
 DHT climateSensor(A0, DHT11); //A0 is the pin and DHT11 is the type of sensor.
 const int SWITCH_PIN = 2;   // D2
 const int ATOMIZER_PIN = 8; // D8
+bool isAutomatic = false;
 
 //Screen
 const int SCREEN_WIDTH = 320;
@@ -63,6 +65,7 @@ int connectToMQTT() {
   }
   Serial.println("MQTT Connection established in " + String(attempts) + " attempt(s).");
 
+  // client.subscribe(TOPIC_MODE);
   return attempts;
 }
 
@@ -76,8 +79,9 @@ void callback(char* topic, byte* payload, unsigned int length) {
   Serial.print("Message arrived [");
   Serial.print(topic);
   Serial.print("] ");
-  char buff_p[length];
-  for (int i = 0; i < length; i++) {
+
+  char buff_p[length + 1];
+  for (unsigned int i = 0; i < length; i++) {
     Serial.print((char)payload[i]);
     buff_p[i] = (char)payload[i];
   }

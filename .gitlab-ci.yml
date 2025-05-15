@@ -46,5 +46,6 @@ build-vue:
       - node_modules/
   script:
     - cd frontend/web-app
+    - npm install mqtt
     - npm install --progress=false # The flag reduces the output in the log to make it look cleaner
     - npm run build

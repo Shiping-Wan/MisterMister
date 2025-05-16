@@ -12,14 +12,11 @@ const messageType = ref("");
 const mqttClient = mqtt.connect("ws://broker.emqx.io:8083/mqtt");
 
 function updateHumidity() {
-  // Convert humidity's value to a number for comparison.
-  const humidityValue = Number(humidity.value);
-
-  if (0 <= humidityValue && humidityValue <= 100) {
-    message.value = "The desired humidity is set to " + humidityValue + "%";
+  if (0 <= humidity.value && humidity.value <= 100 && Number.isInteger(humidity.value)) {
+    message.value = "The desired humidity is set to " + humidity.value + "%";
     messageType.value = "success";
     // Convert the number to string to fit the MQTT message format.
-    mqttClient.publish("mistermister/topic/desired", humidityValue.toString());
+    mqttClient.publish("mistermister/topic/desired", humidity.value.toString());
   } else {
     message.value = "The update on desired humidity failed, please try again!";
     messageType.value = "fail";

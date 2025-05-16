@@ -24,6 +24,7 @@ void setUpMQTT() {
   client.setCallback(callback);
   int attempts = connectToMQTT();   // Try to connect to the broker, get # of attempts returned.
   wioPrintCenter("Connected in " + String(attempts) + " attempts.");
+  client.subscribe(TOPIC_DESIRED);
   client.subscribe(TOPIC_MODE);
   delay(1000);
 }
@@ -52,12 +53,24 @@ void updateHumidity(int humidity) {
   tft.drawString(info, HUMIDITY_X, HUMIDITY_Y);
 }
 
+void autoMonitor(int humidity, int desiredHumidity) {
+    if (humidity < (desiredHumidity - DESIRED_HUMIDITY_OFFSET)) {
+        digitalWrite(ATOMIZER_PIN, HIGH);
+    } else {
+        digitalWrite(ATOMIZER_PIN, LOW);
+    }
+}
+
 void loop() {
     //READINGS
     float temp = climateSensor.readTemperature();
     int humidity = climateSensor.readHumidity();
 
-    digitalWrite(ATOMIZER_PIN, digitalRead(SWITCH_PIN));
+    if (isAutomatic) {
+        autoMonitor(humidity, desiredHumidity);
+    } else {
+        digitalWrite(ATOMIZER_PIN, digitalRead(SWITCH_PIN));
+    }
 
     updateTemp(temp);
     updateHumidity(humidity);
@@ -73,5 +86,4 @@ void loop() {
         setUpMQTT();
     }
     client.loop();      // Allows client to process incoming payloads and maintain connection to the server.
-
 }

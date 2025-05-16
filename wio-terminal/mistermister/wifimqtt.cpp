@@ -110,7 +110,7 @@ void callback(char* topic, byte* payload, unsigned int length) {
 
   if (strcmp(topic, TOPIC_DESIRED) == 0) {
     // Convert the incoming payload to an integer.
-    int desiredHumidity = atoi(msg_p.c_str());
+    desiredHumidity = atoi(msg_p.c_str());
   }
 }
  

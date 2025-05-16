@@ -76,22 +76,30 @@ void wioPrintCenter(String text, bool willClearScreen) {      // willClearScreen
 }
  
 void callback(char* topic, byte* payload, unsigned int length) {
+  // Print the topic name
   Serial.print("Message arrived [");
   Serial.print(topic);
   Serial.print("] ");
 
-  char buff_p[length + 1];
+  // payload is an array of bytes (not a normal string), so we copy it to a new char array
+  char buff_p[length + 1]; // +1 to leave space for '\0' (null terminator)
+
+  // Copy each byte into buff_p and also print the character
   for (unsigned int i = 0; i < length; i++) {
     Serial.print((char)payload[i]);
     buff_p[i] = (char)payload[i];
   }
 
   Serial.println();
-  buff_p[length] = '\0';
+  buff_p[length] = '\0'; // Add the null terminator to make it a valid string
+  
   String msg_p = String(buff_p);
   
   Serial.print(msg_p);
-  if (strcmp(topic, TOPIC_MODE) == 0) { // strcmp - compares two string letter by letter. If the strings are exactly the same , it returns 0 
+
+  // Check if the message is from the topic we're interested in
+  // strcmp compares two strings (letter by letter), returns 0 if they're the same
+  if (strcmp(topic, TOPIC_MODE) == 0) { 
     if(msg_p.equalsIgnoreCase("true")) {
       isAutomatic = true;
     } else if (msg_p.equalsIgnoreCase("false")){

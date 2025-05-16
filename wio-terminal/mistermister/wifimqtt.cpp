@@ -17,12 +17,14 @@ const char* MQTT_SERVER = "broker.emqx.io";
 const char* TOPIC_TEMP = "mistermister/topic/temperature";
 const char* TOPIC_HUMIDITY = "mistermister/topic/humidity";
 const char* TOPIC_TOGGLE = "mistermister/topic/toggle";
+const char* TOPIC_MODE = "mistermister/topic/mode";
 const char* CLIENT_ID = "wioTerminalGroup1";
 
 //Sensors
 DHT climateSensor(A0, DHT11); //A0 is the pin and DHT11 is the type of sensor.
 const int SWITCH_PIN = 2;   // D2
 const int ATOMIZER_PIN = 8; // D8
+bool isAutomatic = false;
 
 //Screen
 const int SCREEN_WIDTH = 320;
@@ -63,6 +65,7 @@ int connectToMQTT() {
   }
   Serial.println("MQTT Connection established in " + String(attempts) + " attempt(s).");
 
+  // client.subscribe(TOPIC_MODE);
   return attempts;
 }
 
@@ -73,17 +76,35 @@ void wioPrintCenter(String text, bool willClearScreen) {      // willClearScreen
 }
  
 void callback(char* topic, byte* payload, unsigned int length) {
+  // Print the topic name
   Serial.print("Message arrived [");
   Serial.print(topic);
   Serial.print("] ");
-  char buff_p[length];
-  for (int i = 0; i < length; i++) {
+
+  // payload is an array of bytes (not a normal string), so we copy it to a new char array
+  char buff_p[length + 1]; // +1 to leave space for '\0' (null terminator)
+
+  // Copy each byte into buff_p and also print the character
+  for (unsigned int i = 0; i < length; i++) {
     Serial.print((char)payload[i]);
     buff_p[i] = (char)payload[i];
   }
 
   Serial.println();
-  buff_p[length] = '\0';
+  buff_p[length] = '\0'; // Add the null terminator to make it a valid string
+  
   String msg_p = String(buff_p);
+  
+  Serial.print(msg_p);
+
+  // Check if the message is from the topic we're interested in
+  // strcmp compares two strings (letter by letter), returns 0 if they're the same
+  if (strcmp(topic, TOPIC_MODE) == 0) { 
+    if(msg_p.equalsIgnoreCase("true")) {
+      isAutomatic = true;
+    } else if (msg_p.equalsIgnoreCase("false")){
+      isAutomatic = false;
+    }
+  }
 }
  

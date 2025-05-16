@@ -10,7 +10,7 @@ extern WiFiClient wioClient;
 extern PubSubClient client;
 extern TFT_eSPI tft;
 
-// Wifi
+//Wifi
 extern const char* SSID;
 extern const char* WIFI_PASSWORD;
 
@@ -19,12 +19,14 @@ extern const char* MQTT_SERVER;
 extern const char* TOPIC_TEMP;
 extern const char* TOPIC_HUMIDITY;
 extern const char* TOPIC_TOGGLE;
+extern const char* TOPIC_MODE;
 extern const char* CLIENT_ID;
 
 //Sensors
 extern DHT climateSensor;
 extern const int ATOMIZER_PIN;
 extern const int SWITCH_PIN;
+extern bool isAutomatic;
 
 //Display
 extern const int SCREEN_HEIGHT;

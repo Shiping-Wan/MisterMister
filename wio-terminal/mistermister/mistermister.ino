@@ -24,6 +24,7 @@ void setUpMQTT() {
   client.setCallback(callback);
   int attempts = connectToMQTT();   // Try to connect to the broker, get # of attempts returned.
   wioPrintCenter("Connected in " + String(attempts) + " attempts.");
+  client.subscribe(TOPIC_MODE);
   delay(1000);
 }
 
@@ -72,4 +73,5 @@ void loop() {
         setUpMQTT();
     }
     client.loop();      // Allows client to process incoming payloads and maintain connection to the server.
+
 }

@@ -30,8 +30,11 @@ function updateHumidity() {
     <div class="input-row">
       <!-- v-model connects the input to the reactive variable -->
       <input type="number" v-model="humidity" placeholder="0-100" />
+      <!-- @click means every type a click on the button is detected the function "updateHumidity" will be invoked -->
       <button @click="updateHumidity">Enter</button>
     </div>
+    <!-- The reactive variable "message" will have a static class "message" and an additional class "messageType"-->
+    <!-- The variable's state depends on both classes. The "message" class decides the content of the variable and the "messageType" class changes the style of the variable-->
     <p class="message" :class="messageType">{{ message }}</p>
   </div>
 </template>

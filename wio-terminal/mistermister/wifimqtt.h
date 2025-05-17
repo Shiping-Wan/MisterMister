@@ -30,6 +30,9 @@ extern const int SWITCH_PIN;
 extern bool isAutomatic;
 extern int desiredHumidity;
 extern const int DESIRED_HUMIDITY_OFFSET;
+extern int lowBoundary;
+extern bool newBoundaryReceived;
+extern bool notification;
 
 //Display
 extern const int SCREEN_HEIGHT;
@@ -44,5 +47,7 @@ extern void connectToWifi();
 extern void wioPrintCenter(String text, bool willClearScreen = true);
 extern int connectToMQTT();
 extern void callback(char* topic, byte* payload, unsigned int length);
+extern void showAlert();
+extern void clearAlert();
 
 #endif

@@ -9,10 +9,6 @@
       <input v-model="assignedValue" type="number" placeholder="0-100" @input="validateInput" />
 
       <!-- Button sends data -->
-      <!-- :disabled="!isValid" is a Vue way to bind
-         "!isValid" means true when isValid is false.
-         So, the button will be disabled (unclickable) when isValid is false. 
-         And the button will be enabled (clickable) only when isValid is true. -->
       <button @click="assignValue" :disabled="!isValid">
         <div class="img-wrapper">
           <img

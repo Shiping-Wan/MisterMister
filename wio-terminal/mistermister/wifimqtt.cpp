@@ -123,31 +123,3 @@ void callback(char* topic, byte* payload, unsigned int length) {
     desiredHumidity = atoi(msg_p.c_str());
   }
 }
-
-void showAlert() {
-  String message = "Air humidity is LOW!";
-  int msgWidth = tft.textWidth(message);
-  int msgHeight = 20;
-  int rectX = (SCREEN_WIDTH - msgWidth - 20) / 2;
-  int rectY = (SCREEN_HEIGHT - msgHeight) / 2;
-
-  tft.fillRect(rectX, rectY, msgWidth + 20, msgHeight, TFT_RED);
-  tft.setTextColor(TFT_WHITE, TFT_RED);
-  tft.drawString(message, (SCREEN_WIDTH - msgWidth) / 2, rectY);
-
-  tft.setTextColor(TFT_WHITE, TFT_BLACK);
-}
-
-void clearAlert() {
-  String message = ":)";
-  int msgWidth = tft.textWidth(message);
-  int msgHeight = 20;
-  int rectX = (SCREEN_WIDTH - msgWidth - 20) / 2;
-  int rectY = (SCREEN_HEIGHT - msgHeight) / 2;
-
-  tft.fillRect(rectX, rectY, msgWidth + 20, msgHeight, TFT_DARKGREEN);
-  tft.setTextColor(TFT_WHITE, TFT_DARKGREEN);
-  tft.drawString(message, (SCREEN_WIDTH - msgWidth) / 2, rectY);
-  tft.setTextColor(TFT_WHITE, TFT_BLACK);
-  delay(1500);
-}

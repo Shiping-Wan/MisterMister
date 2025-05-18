@@ -2,13 +2,13 @@
 import { store } from '@/store/store'
 
 defineProps({
-  topic: String,
+  topic: String
 })
 </script>
 
 <template>
   <div class="card">
-    <div style="display: flex">
+    <div>
       <h2>Current {{ topic.charAt(0).toUpperCase() + topic.slice(1) }}</h2>
     </div>
     <div id="subContainer">

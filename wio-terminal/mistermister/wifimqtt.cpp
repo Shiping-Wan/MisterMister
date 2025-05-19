@@ -124,8 +124,8 @@ void callback(char* topic, byte* payload, unsigned int length) {
 }
 
 String formJson(int temperature, float humidity){
-  String message = "{\"temperature\": " + temperature +
-   ", \"humidity\": " + humidity + "}";
+  String message = "{\"temperature\": " + String(temperature) +
+   ", \"humidity\": " + String(humidity) + "}";
    return message;
 }
 

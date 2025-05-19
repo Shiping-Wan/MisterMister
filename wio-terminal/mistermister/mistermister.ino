@@ -125,7 +125,6 @@ void loop() {
     client.publish("mistermister/topic/test", "Works");
     client.publish(TOPIC_TEMP, String(temp).c_str());
     client.publish(TOPIC_HUMIDITY, String(humidity).c_str());
-    client.publish(TOPIC_BOUNDARY, String(lowBoundary).c_str());
 
 
     if (!client.connected()) {

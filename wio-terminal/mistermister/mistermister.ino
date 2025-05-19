@@ -26,12 +26,14 @@ void setUpMQTT() {
   wioPrintCenter("Connected in " + String(attempts) + " attempts.");
   client.subscribe(TOPIC_DESIRED);
   client.subscribe(TOPIC_MODE);
+  client.subscribe(TOPIC_BOUNDARY);
   delay(1000);
 }
 
 void setup() {
     Serial.begin(115200);
 
+    pinMode(SPEAKER_PIN,OUTPUT);
     pinMode(SWITCH_PIN, INPUT_PULLUP);
     pinMode(ATOMIZER_PIN, OUTPUT);
 
@@ -60,6 +62,34 @@ void autoMonitor(int humidity, int desiredHumidity) {
         digitalWrite(ATOMIZER_PIN, LOW);
     }
 }
+void showAlert() {
+  String message = "Air humidity is LOW!";
+  int msgWidth = tft.textWidth(message);
+  int msgHeight = 20;
+  int rectX = (SCREEN_WIDTH - msgWidth - 20) / 2;
+  int rectY = (SCREEN_HEIGHT - msgHeight) / 2;
+
+  tft.fillRect(rectX, rectY, msgWidth + 20, msgHeight, TFT_RED);
+  tft.setTextColor(TFT_WHITE, TFT_RED);
+  tft.drawString(message, (SCREEN_WIDTH - msgWidth) / 2, rectY);
+
+  tft.setTextColor(TFT_WHITE, TFT_BLACK);
+}
+
+void clearAlert() {
+  String message = ":)";
+  int msgWidth = tft.textWidth(message);
+  int msgHeight = 20;
+  int rectX = (SCREEN_WIDTH - msgWidth - 20) / 2;
+  int rectY = (SCREEN_HEIGHT - msgHeight) / 2;
+
+  tft.fillRect(rectX, rectY, msgWidth + 20, msgHeight, TFT_DARKGREEN);
+  tft.setTextColor(TFT_WHITE, TFT_DARKGREEN);
+  tft.drawString(message, (SCREEN_WIDTH - msgWidth) / 2, rectY);
+  tft.setTextColor(TFT_WHITE, TFT_BLACK);
+  delay(1500);
+}
+
 
 void loop() {
     //READINGS
@@ -74,9 +104,28 @@ void loop() {
 
     updateTemp(temp);
     updateHumidity(humidity);
+
+    if ((int)lowBoundary > (int)humidity) {
+      notification = true;
+      tone(SPEAKER_PIN, 1000); 
+      delay(1000);
+      noTone(SPEAKER_PIN);
+      showAlert();
+      delay(2000);
+    } 
+
+    if (!(lowBoundary > humidity) && notification == true) {
+      notification = false;
+      tft.fillScreen(TFT_BLACK);
+      clearAlert();
+      delay(1000);
+      tft.fillScreen(TFT_BLACK);
+    }
+
     client.publish("mistermister/topic/test", "Works");
     client.publish(TOPIC_TEMP, String(temp).c_str());
     client.publish(TOPIC_HUMIDITY, String(humidity).c_str());
+    client.publish(TOPIC_BOUNDARY, String(lowBoundary).c_str());
 
 
     if (!client.connected()) {

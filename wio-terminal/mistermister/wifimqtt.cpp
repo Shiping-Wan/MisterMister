@@ -19,14 +19,19 @@ const char* TOPIC_HUMIDITY = "mistermister/topic/humidity";
 const char* TOPIC_TOGGLE = "mistermister/topic/toggle";
 const char* TOPIC_MODE = "mistermister/topic/mode";
 const char* TOPIC_DESIRED = "mistermister/topic/desired";
+const char* TOPIC_BOUNDARY = "mistermister/topic/boundary";  
 const char* CLIENT_ID = "wioTerminalGroup1";
 
 //Sensors
 DHT climateSensor(A0, DHT11); //A0 is the pin and DHT11 is the type of sensor.
 const int SWITCH_PIN = 2;   // D2
 const int ATOMIZER_PIN = 8; // D8
+const int SPEAKER_PIN = 3; // D3
 bool isAutomatic = false;
 int desiredHumidity;
+int lowBoundary;
+bool newBoundaryReceived = false;
+bool notification = false;
 const int DESIRED_HUMIDITY_OFFSET = 5;
 
 //Screen
@@ -68,7 +73,6 @@ int connectToMQTT() {
   }
   Serial.println("MQTT Connection established in " + String(attempts) + " attempt(s).");
 
-  // client.subscribe(TOPIC_MODE);
   return attempts;
 }
 
@@ -108,9 +112,14 @@ void callback(char* topic, byte* payload, unsigned int length) {
     }
   }
 
+  String message = String((char*)payload);
+
+  if (strcmp(topic, TOPIC_BOUNDARY) == 0) {
+    lowBoundary = message.toInt();
+  }
+
   if (strcmp(topic, TOPIC_DESIRED) == 0) {
     // Convert the incoming payload to an integer.
     desiredHumidity = atoi(msg_p.c_str());
   }
 }
- 

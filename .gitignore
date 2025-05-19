@@ -13,5 +13,3 @@ build
 #intellij files
 .idea
 
-#jooq generated files
-backend/app/src/main/generated

@@ -7,6 +7,8 @@ import org.example.app.tables.records.DataRecord;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import static java.lang.Double.parseDouble;
+
 public class JooqDataRepository implements DataRepository {
 
     // sql query
@@ -20,8 +22,10 @@ public class JooqDataRepository implements DataRepository {
     @Override
     public void save(DataDto dto) {
         DataRecord record = DslContextFactory.dslContext.newRecord(Data.DATA);
-        record.setTemperature(dto.temperature());
-        record.setHumidity(dto.humidity());
+        record.setTemperature(parseDouble(dto.temperature()));
+        record.setHumidity(parseDouble(dto.humidity()));
+        //record.setTemperature(dto.temperature());
+        //record.setHumidity(dto.humidity());
         record.store();
     }
 }

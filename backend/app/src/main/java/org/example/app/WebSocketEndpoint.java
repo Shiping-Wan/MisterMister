@@ -1,5 +1,6 @@
 package org.example.app;
 
+import java.util.Arrays;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArraySet;
 
@@ -33,32 +34,11 @@ public class WebSocketEndpoint {
         System.out.println("Disconnected: " + session.getId());
     }
 
-    public static void forwardMessage(String topic, String payload) {
+    public static void forwardMessage(String payload) {
         for (Session session : sessions) {
             if (session.isOpen()) {
-                String message = buildJSONLikeString(topic, payload);
-                session.getAsyncRemote().sendText(message);
+                session.getAsyncRemote().sendText(payload);
             }
         }
-    }
-
-    private static String buildJSONLikeString(String topic, String payload) {
-        topic = parseTopic(topic);
-        String jsonMessage = new JSONObject()
-                            .put("topic", topic)
-                            .put("message", payload)
-                            .toString();
-        return jsonMessage; 
-    }
-
-    private static String parseTopic(String topic) {
-        int i = topic.length() - 1;
-        char slash = '/';
-        
-        while (!(Character.compare(topic.charAt(i), slash) == 0)){
-            i--;
-        }
-        
-        return topic.substring(i + 1);
     }
 }

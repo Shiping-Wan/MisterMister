@@ -2,12 +2,19 @@ package org.example.app;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.hivemq.client.mqtt.MqttGlobalPublishFilter;
 import com.hivemq.client.mqtt.mqtt5.Mqtt5BlockingClient.Mqtt5Publishes;
 import com.hivemq.client.mqtt.mqtt5.Mqtt5Client;
 import com.hivemq.client.mqtt.mqtt5.message.publish.Mqtt5Publish;
+import org.example.app.database.DataRepository;
+import org.example.app.database.JooqDataRepository;
+import org.example.app.dto.DataDto;
 
 public class MQTTSubscriber {
+
+    private static final ObjectMapper mapper = new ObjectMapper();
+    private final DataRepository dataRepo = new JooqDataRepository();
 
     public MQTTSubscriber() throws Exception {
         final var blockingClient = Mqtt5Client.builder()
@@ -26,9 +33,9 @@ public class MQTTSubscriber {
             System.out.println("Successfully connected!"); 
 
             try {
-                blockingClient.subscribeWith().topicFilter("mistermister/topic/humidity").send(); 
-                blockingClient.subscribeWith().topicFilter("mistermister/topic/temperature").send();
                 blockingClient.subscribeWith().topicFilter("mistermister/topic/boundary").send();
+                // we subscribe to one topic
+                blockingClient.subscribeWith().topicFilter("mistermister/topic/readings").send();
             } catch (final Exception e) {
                 System.out.println("Error while subscribing!"); 
                 throw e; 
@@ -36,11 +43,12 @@ public class MQTTSubscriber {
             System.out.println("Successfully subscribed!"); 
 
             while (true) { 
-                final Mqtt5Publish publish = publishes.receive(); 
-                String topic = publish.getTopic().toString();
+                final Mqtt5Publish publish = publishes.receive();
                 String payload = new String(publish.getPayloadAsBytes(), UTF_8);
-                System.out.println("Received payload from topic " + topic + ": " + payload);
-                WebSocketEndpoint.forwardMessage(topic, payload); // e.g. "{topic: temperature, value: 23}"
+                WebSocketEndpoint.forwardMessage(payload);
+                //for saving objects to database
+                DataDto dto = mapper.readValue(payload, DataDto.class);
+                dataRepo.save(dto);
             }
         }
     }

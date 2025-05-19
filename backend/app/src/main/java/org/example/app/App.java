@@ -12,30 +12,25 @@ import java.io.IOException;
 // for logging errors (lombok)
 @Slf4j
 public class App {
-    public static void main(String[] args) throws IOException {
+    public static void main(String[] args) throws IOException, InterruptedException {
         // if one of the threads throws exception this handler will help see it in logs
         Thread.setDefaultUncaughtExceptionHandler((t, e) -> log.error("Uncaught exception", e));
 
-        new Thread(() -> {
+        Thread websocketServer = new Thread(() -> {
             try {
                 WebSocketServer server = new WebSocketServer();
             } catch (Exception e) {
                 System.out.println("WebSocket server failed to start: " + e.getMessage());
             }
-        }).start();
+        });
+        websocketServer.start();
 
-        new Thread(() -> {
-            try {
-                MQTTSubscriber subscriber = new MQTTSubscriber();
-            } catch (Exception e) {
-                System.out.println("Subscriber failed");
-            }
-        }).start();
+        new MQTTSubscriber();
 
         //start http server
         CustomHttpServer.createAndStart(8000, new JooqDataRepository());
 
-        MQTTPublisher publisher = new MQTTPublisher();
+        //MQTTPublisher publisher = new MQTTPublisher();
 
     }
 }

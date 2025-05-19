@@ -74,9 +74,9 @@ void loop() {
 
     updateTemp(temp);
     updateHumidity(humidity);
-    client.publish("mistermister/topic/test", "Works");
-    client.publish(TOPIC_TEMP, String(temp).c_str());
-    client.publish(TOPIC_HUMIDITY, String(humidity).c_str());
+    // grouping temperature and humidity in one payload
+    String message = formJson(temp, humidity);
+    client.publish(TOPIC_READINGS, message.c_str());
 
 
     if (!client.connected()) {

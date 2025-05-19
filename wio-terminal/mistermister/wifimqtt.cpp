@@ -1,5 +1,4 @@
 #include "wifimqtt.h"
-#include <rpcWiFi.h>
 #include "TFT_eSPI.h"
 #include <PubSubClient.h>
 #include "Grove_Temperature_And_Humidity_Sensor.h"
@@ -14,8 +13,7 @@ const char* WIFI_PASSWORD = "ifv89tqeihytzcc";   // WiFi Password
 
 //MQTT
 const char* MQTT_SERVER = "broker.emqx.io";
-const char* TOPIC_TEMP = "mistermister/topic/temperature";
-const char* TOPIC_HUMIDITY = "mistermister/topic/humidity";
+const char* TOPIC_READINGS = "mistermister/topic/readings";
 const char* TOPIC_TOGGLE = "mistermister/topic/toggle";
 const char* TOPIC_MODE = "mistermister/topic/mode";
 const char* TOPIC_DESIRED = "mistermister/topic/desired";
@@ -112,5 +110,11 @@ void callback(char* topic, byte* payload, unsigned int length) {
     // Convert the incoming payload to an integer.
     int desiredHumidity = atoi(msg_p.c_str());
   }
+}
+
+String formJson(int temperature, float humidity){
+  String message = "{\"temperature\": " + temperature +
+   ", \"humidity\": " + humidity + "}";
+   return message;
 }
  

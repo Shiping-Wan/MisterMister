@@ -125,10 +125,6 @@ void loop() {
       tft.fillScreen(TFT_BLACK);
     }
 
-    client.publish("mistermister/topic/test", "Works");
-    client.publish(TOPIC_TEMP, String(temp).c_str());
-    client.publish(TOPIC_HUMIDITY, String(humidity).c_str());
-
 
     if (!client.connected()) {
         Serial.println("Lost MQTT Connection. Attempting to reconnect.");

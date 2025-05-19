@@ -1,5 +1,4 @@
 import {type Data, store} from "@/store/store";
-import {WebSocket} from "vite";
 
 const socket = new WebSocket('ws://localhost:8080/ws');
 

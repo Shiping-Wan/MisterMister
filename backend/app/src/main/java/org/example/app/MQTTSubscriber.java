@@ -36,6 +36,8 @@ public class MQTTSubscriber {
                 blockingClient.subscribeWith().topicFilter("mistermister/topic/boundary").send();
                 // we subscribe to one topic
                 blockingClient.subscribeWith().topicFilter("mistermister/topic/readings").send();
+                blockingClient.subscribeWith().topicFilter("mistermister/topic/desired").send();
+                blockingClient.subscribeWith().topicFilter("mistermister/topic/mode").send();
             } catch (final Exception e) {
                 System.out.println("Error while subscribing!"); 
                 throw e; 

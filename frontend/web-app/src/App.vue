@@ -2,12 +2,15 @@
 <div class="dashboard">
   <h1 id="title">Climate Statistics Dashboard</h1>
   <CardContainer/>
+  <AlarmPopup/>
 </div>
 </template>
 
 
 <script setup>
 import CardContainer from "./components/CardContainer.vue";
+import AlarmPopup from "./components/AlarmPopup.vue";
+
 import "./assets/base.css"
 import './helpers/WSClient.ts'
 </script>

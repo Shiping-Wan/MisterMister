@@ -9,23 +9,31 @@
       <input type="date" v-model="endDate" />
     </label>
     <button @click="fetchData">Send</button>
-    <apexchart type="area" height="350" :options="chartOptions" :series="series" />
+    <ApexCharts type="area" height="350" :options="chartOptions" :series="series" />
   </div>
 </template>
 
 <script lang="ts" setup>
+
+import ApexCharts from 'vue3-apexcharts';
 import { ref } from 'vue';
 import { getPosts } from '@/helpers/HttpClient.ts';
 
 const startDate = ref('');
 const endDate = ref('');
 
+interface DataItem {
+  temperature: string;
+  humidity: string;
+  date: string;
+}
+
 const series = ref([
   { name: "Temperature", data: [] },
   { name: "Humidity", data: [] },
 ]);
 
-const chartOptions = ref({
+const chartOptions = ref<any>({
   chart: { type: "area", height: 350 },
   dataLabels: { enabled: false },
   stroke: { curve: "smooth" },
@@ -51,15 +59,15 @@ async function fetchData() {
   const end = new Date(endDate.value + "T23:59:59");
 
   try {
-    const data: any[] = await getPosts(start, end);
+    const data: any = await getPosts(start, end);
     console.log("Received:", data);
 
-    const temperatureSeries = data.map(d => ({
+    const temperatureSeries = data.map((d: DataItem) => ({
       x: d.date,
       y: parseFloat(d.temperature),
     }));
 
-    const humiditySeries = data.map(d => ({
+    const humiditySeries = data.map((d: DataItem) => ({
       x: d.date,
       y: parseFloat(d.humidity),
     }));

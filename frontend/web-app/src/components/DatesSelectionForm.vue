@@ -1,0 +1,81 @@
+<template>
+  <div>
+    <label>
+      From:
+      <input type="date" v-model="startDate" />
+    </label>
+    <label>
+      To:
+      <input type="date" v-model="endDate" />
+    </label>
+    <button @click="fetchData">Send</button>
+    <apexchart type="area" height="350" :options="chartOptions" :series="series" />
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue';
+import { getPosts } from '@/helpers/HttpClient.ts';
+
+const startDate = ref('');
+const endDate = ref('');
+
+const series = ref([
+  { name: "Temperature", data: [] },
+  { name: "Humidity", data: [] },
+]);
+
+const chartOptions = ref({
+  chart: { type: "area", height: 350 },
+  dataLabels: { enabled: false },
+  stroke: { curve: "smooth" },
+  fill: {
+    colors: ['#ff0015', '#00ffeb']
+  },
+  xaxis: {
+    type: "datetime",
+    categories: [],
+  },
+  tooltip: {
+    x: { format: "dd/MM/yy HH:mm" },
+  },
+});
+
+async function fetchData() {
+  if (!startDate.value || !endDate.value) {
+    alert("Please choose date from - to :");
+    return;
+  }
+
+  const start = new Date(startDate.value + "T00:00:00");
+  const end = new Date(endDate.value + "T23:59:59");
+
+  try {
+    const data: any[] = await getPosts(start, end);
+    console.log("Received:", data);
+
+    const temperatureSeries = data.map(d => ({
+      x: d.date,
+      y: parseFloat(d.temperature),
+    }));
+
+    const humiditySeries = data.map(d => ({
+      x: d.date,
+      y: parseFloat(d.humidity),
+    }));
+
+    series.value = [
+      { name: "Temperature", data: temperatureSeries },
+      { name: "Humidity", data: humiditySeries },
+    ];
+
+    chartOptions.value.xaxis = {
+      type: "datetime",
+    };
+  } catch (error) {
+    alert("Can't find any data");
+    console.error(error);
+  }
+}
+
+</script>

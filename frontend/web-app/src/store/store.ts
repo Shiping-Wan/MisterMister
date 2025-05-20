@@ -10,11 +10,11 @@ export type DataWithDate = Data & {
 }
 
 export const store = reactive({
-    temperature: "xx\u00B0C",
-    humidity: "xx.x%",
+    temperature: "xx",
+    humidity: "xx.x",
     changeValue({temperature, humidity}: Data) {
-        this.temperature = temperature + "\u00B0C";   // Unicode degree symbol
-        this.humidity = humidity + "%";
+        this.temperature = temperature.toString();   // Unicode degree symbol
+        this.humidity = humidity.toString();
     }
 })
 

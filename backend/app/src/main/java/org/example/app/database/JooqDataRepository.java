@@ -24,8 +24,6 @@ public class JooqDataRepository implements DataRepository {
         DataRecord record = DslContextFactory.dslContext.newRecord(Data.DATA);
         record.setTemperature(parseDouble(dto.temperature()));
         record.setHumidity(parseDouble(dto.humidity()));
-        //record.setTemperature(dto.temperature());
-        //record.setHumidity(dto.humidity());
         record.store();
     }
 }

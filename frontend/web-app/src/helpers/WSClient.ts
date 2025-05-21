@@ -8,7 +8,9 @@ socket.onopen = () => {
 
 socket.onmessage = (event) => {
     console.log('Message received');
-
+//Data that comes from the websocket comes in JSON form,
+// and we declare data type Data to convert JSON into type Data
+// so it is easier for us to work with the received messages.
     const data: Data = JSON.parse(event.data.toString());
 
     store.changeValue(data);

@@ -27,7 +27,11 @@ interface DataItem {
   humidity: string;
   date: string;
 }
-
+//Series is a reactive state that we use to update the webpage
+// (in this case, the way a graph looks) automatically once
+// the value of this reactive state is changed.
+// The value is changed every time we send an HTTP request and
+// receive a response(temperature and humidity values that are stored inside this reactive state)
 const series = ref([
   { name: "Temperature", data: [] },
   { name: "Humidity", data: [] },

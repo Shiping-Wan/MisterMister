@@ -64,6 +64,12 @@ public class CustomHttpServer extends Thread {
                     if (startDateStr == null || endDateStr == null) {
                         exchange.sendResponseHeaders(400, -1);
                     } else {
+                        //else block is executed if the query parameters
+                        // startDateStr endDateStr are not null
+                        // this block of code retrieves data
+                        // from the database(if there is something to retrieve), maps it to json,
+                        // writes the json to the output stream(a stream between http server and client)
+                        // and send json to out client
                         List<DataDto> datas = repository.findBetweenDates(toDate(startDateStr), toDate(endDateStr));
                         byte[] json = objectMapper.writeValueAsBytes(datas);
                         exchange.sendResponseHeaders(200, json.length);

@@ -13,7 +13,7 @@ export const store = reactive({
     temperature: "xx",
     humidity: "xx.x",
     changeValue({temperature, humidity}: Data) {
-        this.temperature = temperature.toString();   // Unicode degree symbol
+        this.temperature = temperature.toString();
         this.humidity = humidity.toString();
     }
 })

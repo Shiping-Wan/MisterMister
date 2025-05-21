@@ -19,8 +19,7 @@ build-gradle:
           # Documentation: https://docs.gitlab.com/ci/caching/
     key: ${CI_COMMIT_REF_SLUG} # Make sure caches are unique for every branch to avoid conflicts in cache between branches
     paths: # Define the folders we wish to cache
-      - .gradle/wrapper/
-      - .gradle/caches/
+      - backend/.gradle
 
 # Job 2
 build-wio:
@@ -43,9 +42,8 @@ build-vue:
   cache:
     key: ${CI_COMMIT_REF_SLUG}
     paths:
-      - node_modules/
+      - frontend/web-app/node_modules
   script:
     - cd frontend/web-app
-    - npm install mqtt
     - npm install --progress=false # The flag reduces the output in the log to make it look cleaner
     - npm run build

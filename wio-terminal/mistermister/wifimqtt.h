@@ -17,6 +17,7 @@ extern const char* WIFI_PASSWORD;
 //MQTT
 extern const char* MQTT_SERVER;
 extern const char* TOPIC_READINGS;
+extern const char* TOPIC_HUMIDITY;
 extern const char* TOPIC_TOGGLE;
 extern const char* TOPIC_MODE;
 extern const char* TOPIC_DESIRED;

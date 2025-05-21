@@ -2,7 +2,7 @@
   <!-- Direct style for easier visibility -->
   <div style="padding: 5px; justify-content: center; align-items: center">
     <!-- Shows the value of BoundaryText -->
-    <div class="boundary-display">Please enter the desired boundary: {{ BoundaryText }}</div>
+    <div class="boundary-display">Please enter the lower humidity limit: {{ BoundaryText }}</div>
 
     <div class="input-bar">
       <!-- Input box for typing numbers (0–100) -->

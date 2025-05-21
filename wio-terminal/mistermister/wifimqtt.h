@@ -36,17 +36,14 @@ extern int lowBoundary;
 extern bool newBoundaryReceived;
 extern bool notification;
 
+
 //Display
 extern const int SCREEN_HEIGHT;
 extern const int SCREEN_WIDTH;
-extern const int TEMP_X;
-extern const int TEMP_Y;
-extern const int HUMIDITY_X;
-extern const int HUMIDITY_Y;
-extern const int LINE_Y;
 
 extern void connectToWifi();
 extern void wioPrintCenter(String text, bool willClearScreen = true);
+extern void wioPrintCenterX(String text,bool willClearScreen,int yPosition);
 extern int connectToMQTT();
 extern void callback(char* topic, byte* payload, unsigned int length);
 extern void showAlert();

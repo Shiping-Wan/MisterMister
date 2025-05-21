@@ -9,8 +9,8 @@ WiFiClient wioClient;
 PubSubClient client(wioClient);
 
 //Wifi
-const char* SSID = "Redmi Note 13 Pro+ 5G";           // WiFi Name
-const char* WIFI_PASSWORD = "ifv89tqeihytzcc";   // WiFi Password
+const char* SSID = "Bohdan";           // WiFi Name
+const char* WIFI_PASSWORD = "123123111";   // WiFi Password
 
 //MQTT
 const char* MQTT_SERVER = "broker.emqx.io";
@@ -37,11 +37,6 @@ const int DESIRED_HUMIDITY_OFFSET = 5;
 //Screen
 const int SCREEN_WIDTH = 320;
 const int SCREEN_HEIGHT = 240;
-const int TEMP_X = 10;
-const int TEMP_Y = 10;
-const int HUMIDITY_X = 10;
-const int HUMIDITY_Y = tft.fontHeight() + TEMP_Y + 10;
-const int LINE_Y = HUMIDITY_Y + 20;
 
 void connectToWifi() {
   delay(10);
@@ -81,6 +76,13 @@ void wioPrintCenter(String text, bool willClearScreen) {      // willClearScreen
   tft.setCursor((SCREEN_WIDTH - tft.textWidth(text)) / 2, SCREEN_HEIGHT / 2);
   tft.print(text);
 }
+// Function to print centered text on screen by X
+void wioPrintCenterX(String text, bool willClearScreen, int yPosition) {
+  if (willClearScreen) tft.fillScreen(TFT_BLACK);  // Clear screen
+  tft.setCursor((SCREEN_WIDTH - tft.textWidth(text)) / 2, yPosition);  // Set the cursor at the calculated position (X, fixed Y)
+  tft.print(text);  // Print the text
+}
+
  
 void callback(char* topic, byte* payload, unsigned int length) {
   // Print the topic name

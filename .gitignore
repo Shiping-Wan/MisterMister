@@ -9,3 +9,7 @@ build
 
 #VSCODE
 .vscode
+
+#intellij files
+.idea
+

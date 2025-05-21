@@ -14,12 +14,12 @@ const char* WIFI_PASSWORD = "123123111";   // WiFi Password
 
 //MQTT
 const char* MQTT_SERVER = "broker.emqx.io";
-const char* TOPIC_TEMP = "mistermister/topic/temperature";
+const char* TOPIC_READINGS = "mistermister/topic/readings";
 const char* TOPIC_HUMIDITY = "mistermister/topic/humidity";
 const char* TOPIC_TOGGLE = "mistermister/topic/toggle";
 const char* TOPIC_MODE = "mistermister/topic/mode";
 const char* TOPIC_DESIRED = "mistermister/topic/desired";
-const char* TOPIC_BOUNDARY = "mistermister/topic/boundary";  
+const char* TOPIC_BOUNDARY = "mistermister/topic/boundary";
 const char* CLIENT_ID = "wioTerminalGroup1";
 
 //Sensors
@@ -125,3 +125,10 @@ void callback(char* topic, byte* payload, unsigned int length) {
     desiredHumidity = atoi(msg_p.c_str());
   }
 }
+
+String formJson(int temperature, float humidity){
+  String message = "{\"temperature\": " + String(temperature) +
+   ", \"humidity\": " + String(humidity) + "}";
+   return message;
+}
+

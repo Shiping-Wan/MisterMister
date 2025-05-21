@@ -42,7 +42,7 @@ void setup() {
     tft.setRotation(3); // Landscape
     tft.fillScreen(TFT_BLACK);  // Clear screen before showing the message
     tft.setTextColor(TFT_WHITE, TFT_BLACK);
-    
+
     pinMode(SPEAKER_PIN,OUTPUT);
     pinMode(SWITCH_PIN, INPUT_PULLUP);
     pinMode(ATOMIZER_PIN, OUTPUT);
@@ -109,9 +109,15 @@ void clearAlert() {
 
 
 void loop() {
-
+    //READINGS
     float temp = climateSensor.readTemperature();
     int humidity = climateSensor.readHumidity();
+
+    if (isAutomatic) {
+        autoMonitor(humidity, desiredHumidity);
+    } else {
+        digitalWrite(ATOMIZER_PIN, digitalRead(SWITCH_PIN));
+    }
 
     // Draw horizontal and vertical lines
     tft.drawLine(SCREEN_WIDTH / 2, 0, SCREEN_WIDTH / 2, SCREEN_HEIGHT, TFT_WHITE); // vertical
@@ -119,6 +125,13 @@ void loop() {
 
     tft.drawString("Temperature:", SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 - 15, 1);
     tft.drawString(updateTemp(temp), SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 + 10, 2);
+
+    updateTemp(temp);
+    updateHumidity(humidity);
+    // grouping temperature and humidity in one payload
+    String message = formJson(temp, humidity);
+    client.publish(TOPIC_READINGS, message.c_str());
+    client.publish(TOPIC_HUMIDITY, String(humidity).c_str());
 
     // --- Top Right: Humidity ---
     tft.drawString("Humidity:", SCREEN_WIDTH * 3 / 4, SCREEN_HEIGHT / 4 - 15, 1);
@@ -130,7 +143,7 @@ void loop() {
     tft.drawString("Desired", x1, y1 - 25, 1);
     tft.drawString("humidity", x1, y1 - 10, 1);
     tft.drawString(updateDesired(desiredHumidity), x1, y1 + 25, 2);
-    
+
     int x2 = SCREEN_WIDTH * 3 / 4;
     int y2 = SCREEN_HEIGHT * 3 / 4;
     tft.drawString("Low", x2, y2 - 25, 1);
@@ -139,12 +152,12 @@ void loop() {
 
     if ((int)lowBoundary > (int)humidity) {
       notification = true;
-      tone(SPEAKER_PIN, 1000); 
+      tone(SPEAKER_PIN, 1000);
       delay(1000);
       noTone(SPEAKER_PIN);
       showAlert();
       delay(2000);
-    } 
+    }
 
     if (!(lowBoundary > humidity) && notification == true) {
       notification = false;
@@ -153,10 +166,6 @@ void loop() {
       delay(1000);
       tft.fillScreen(TFT_BLACK);
     }
-
-    client.publish(TOPIC_TEMP, String(temp).c_str());
-    client.publish(TOPIC_HUMIDITY, String(humidity).c_str());
-
 
     if (!client.connected()) {
         Serial.println("Lost MQTT Connection. Attempting to reconnect.");

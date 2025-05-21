@@ -3,25 +3,34 @@
  */
 package org.example.app;
 
-public class App {
-    public static void main(String[] args) {
-        new Thread(() -> {
-        try {
-            WebSocketServer server = new WebSocketServer();
-        } catch (Exception e) {
-            System.out.println("WebSocket server failed to start: " + e.getMessage());
-        }
-        }).start();
+import lombok.extern.slf4j.Slf4j;
+import org.example.app.database.JooqDataRepository;
+import org.example.app.http.CustomHttpServer;
 
-        new Thread(() -> {
+import java.io.IOException;
+
+// for logging errors (lombok)
+@Slf4j
+public class App {
+    public static void main(String[] args) throws IOException, InterruptedException {
+        // if one of the threads throws exception this handler will help see it in logs
+        Thread.setDefaultUncaughtExceptionHandler((t, e) -> log.error("Uncaught exception", e));
+
+        Thread websocketServer = new Thread(() -> {
             try {
-        MQTTSubscriber subscriber = new MQTTSubscriber();
-        } catch (Exception e) {
-            System.out.println("Subscriber failed");
-        }
-        }).start();
-        
-        MQTTPublisher publisher = new MQTTPublisher();
-        
+                WebSocketServer server = new WebSocketServer();
+            } catch (Exception e) {
+                System.out.println("WebSocket server failed to start: " + e.getMessage());
+            }
+        });
+        websocketServer.start();
+
+        new MQTTSubscriber();
+
+        //start http server
+        CustomHttpServer.createAndStart(8000, new JooqDataRepository());
+
+        //MQTTPublisher publisher = new MQTTPublisher();
+
     }
 }

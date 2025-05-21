@@ -51,7 +51,7 @@ Software:
 
     </details>
 
-6. <details><summary>Run the back-end.</summary>
+6. <details><summary>Run the backend.</summary>
 
     Open another terminal, then from the root folder of this project, write the following commands:
     ```
@@ -69,19 +69,19 @@ Software:
 </details>
 
 # Technical System Description
-The system consists of three main components: the Wio terminal, the back-end, and the web application. 
+The system consists of three main components: the Wio terminal, the backend, and the web application. 
 
 ## Wio Terminal
-The Wio terminal is connected to a climate sensor that measures humidity and temperature. The measurements are broadcast via an MQTT broker to the back-end. It is also connected to a water atomizer actuator that heats up with ultrasound to produce mist from water. The climate sensor in combination with the water atomizer enables autonomous regulating of air humidity.
+The Wio terminal is connected to a climate sensor that measures humidity and temperature. The measurements are broadcast via an MQTT broker to the backend. It is also connected to a water atomizer actuator that heats up with ultrasound to produce mist from water. The climate sensor in combination with the water atomizer enables autonomous regulating of air humidity.
 
-## Back-end
-The back-end is a Gradle application (Java) responsible for persistent data storage and responding to requests. The data it receives from the Wio terminal is stored in a JSON document and sent to the web application using web sockets for live display. The back-end is also responsible for responding to requests from the web app when it wants to show graphs. 
+## Backend
+The backend is a Gradle application (Java) responsible for persistent data storage and responding to requests. The data it receives from the Wio terminal is stored in a JSON document and sent to the web application using web sockets for live display. The backend is also responsible for responding to requests from the web app when it wants to show graphs. 
 
 ## Web Application
 The web application is made in Vue and utilizes reactive components for modular development. It is responsible for showing all relevant information to the user as well as providing some input fields and buttons to enable remote use of the humidifier. 
 
 # System Architecture
-![Architecture diagram](https://www.dropbox.com/scl/fi/2f1zwd56oyponlfr8izfj/image.png?rlkey=wz78i988as5y0pa5buohhbuws&st=typj5rzx&raw=1)
+![Architecture diagram](repoassets/architecture.png)
 
 # Hardware Information
 - [Wio Terminal](https://wiki.seeedstudio.com/Wio-Terminal-Getting-Started/)
@@ -92,12 +92,12 @@ The web application is made in Vue and utilizes reactive components for modular 
 
 # Software Information
 The project is built using:
-- Java JDK
-- Gradle
+- Java JDK v21
+- Gradle v8.13
 - Jetbrains IDE / VSCode / Arduino IDE
 - GitLab (for management)
-- Git
-- Vue.js
+- Git 
+- Vue.js v3.5.13
 
 # Project Members
 **Bohdan Ryzhylo**

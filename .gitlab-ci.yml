@@ -12,14 +12,14 @@ build-gradle:
   tags:
     - docker # Choose to run this job on the runner "docker"
   script: # Define the commands we wish to run for this specific job
-    - cd backend
+    - cd app
     - chmod +x ./gradlew # Make the shell script "gradlew" executable
     - ./gradlew build
   cache:  # Caching to speed up the build because we do not have to download all the dependencies again everytime we build
           # Documentation: https://docs.gitlab.com/ci/caching/
     key: ${CI_COMMIT_REF_SLUG} # Make sure caches are unique for every branch to avoid conflicts in cache between branches
     paths: # Define the folders we wish to cache
-      - backend/.gradle
+      - app/.gradle
 
 # Job 2
 build-wio:

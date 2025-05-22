@@ -14,7 +14,9 @@ import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
-import java.util.*;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
 import java.util.concurrent.Executors;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -145,14 +147,19 @@ public class CustomHttpServer extends Thread {
                 ));
     }
 
-    //Since we're extending thread, we're overriding thread.start() to ensure HTTPServer is ran on its own thread
+
+    //called inside Thread.start() method
+    //runs the library server
     @Override
     public void run() {
         server.start();
     }
 
+    //used in App.java
     public static CustomHttpServer createAndStart(final int serverPort, final DataRepository repository) throws IOException {
         CustomHttpServer server = new CustomHttpServer(serverPort, repository);
+        //runs the thread
+        //then it call method run() above which starts library http class
         server.start();
         return server;
     }

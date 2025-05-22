@@ -42,14 +42,8 @@ dependencies {
     // Jetty servlet (needed for WebSocket handshake)
     implementation 'org.eclipse.jetty:jetty-servlet:11.0.25'
 
-    //Google java library (apparently giga useful)
-    implementation mylibs.guava
-
     //JSON (for building JSON-like strings)
     implementation 'org.json:json:20250107'
-
-    testImplementation mylibs.junit.jupiter
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
     //below is for http server
     implementation 'org.glassfish.jaxb:jaxb-runtime:4.0.5'
@@ -82,11 +76,6 @@ application {
     mainClass = 'org.example.app.App'
 }
 
-tasks.named('test') {
-    // Use JUnit Platform for unit tests.
-    useJUnitPlatform()
-}
-
 gretty {
     httpPort = 8080
     contextPath = '/'
@@ -94,8 +83,8 @@ gretty {
 }
 // change before migration
 def dbUrl = 'jdbc:postgresql://localhost:5432/test_database'
-def dbUser = 'postgres'
-def dbPassword = 'Swanooh13'
+def dbUser = 'svl'
+def dbPassword = 'svl'
 def dbSchema = 'mister_schema'
 def dbDriver = 'org.postgresql.Driver'
 

@@ -3,9 +3,5 @@
 
 
 [versions]
-guava = "33.4.1-jre"
-junit = "5.10.0"
 
 [libraries]
-guava = { group = "com.google.guava", name = "guava", version.ref = "guava" }
-junit-jupiter = { group = "org.junit.jupiter", name = "junit-jupiter", version.ref = "junit" }

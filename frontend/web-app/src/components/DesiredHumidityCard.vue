@@ -1,5 +1,5 @@
 <template>
-  <div class="desired-humidity-card">
+  <div class="smallCard">
     <h3>Please enter the desired humidity:</h3>
     <div class="input-row">
       <!-- v-model connects the input to the reactive variable -->
@@ -35,22 +35,8 @@ function updateHumidity() {
 </script>
 
 <!-- Scoped style only affects the current component -->
+ <style src="@/assets/smallCard.css"></style>
 <style scoped>
-.desired-humidity-card {
-  height: 100px;
-  min-width: 420px;
-  max-width: 500px;
-  margin: 20px;
-  box-shadow: -10px 10px 16px rgba(0, 0, 0, 0.2);
-  border: 2px solid var(--color-black);
-  border-radius: 12px;     /* Bend border in corners */
-  background-color: var(--color-silver);
-  color: var(--color-black);
-  display: flex;
-  flex-direction: column;   /* Stack elements vertically */
-  flex: 1;
-}
-
 .input-row {
   display: flex;
   align-items: center;

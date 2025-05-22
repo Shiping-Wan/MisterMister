@@ -34,8 +34,11 @@ public class MQTTSubscriber {
                 asyncClient.subscribeWith().topicFilter("mistermister/topic/readings").callback(mqtt5Publish -> {
                     String payload = new String(mqtt5Publish.getPayloadAsBytes());
                     log.info(payload);
+
+                    //Sending real-time readings to frontend
                     WebSocketEndpoint.forwardMessage(payload);
-                    //for saving objects to database
+
+                    //Turning readings into a DTO for DB entry.
                     DataDto dto;
                     try {
                         dto = mapper.readValue(payload, DataDto.class);

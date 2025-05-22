@@ -29,8 +29,5 @@ public class App {
 
         //start http server
         CustomHttpServer.createAndStart(8000, new JooqDataRepository());
-
-        //MQTTPublisher publisher = new MQTTPublisher();
-
     }
 }

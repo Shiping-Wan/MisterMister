@@ -3,6 +3,7 @@ package org.example.app.http;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 import lombok.extern.slf4j.Slf4j;
 import org.example.app.dto.DataDto;
@@ -13,9 +14,7 @@ import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.concurrent.Executors;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -23,82 +22,116 @@ import java.util.stream.Collectors;
 @Slf4j
 public class CustomHttpServer extends Thread {
 
-    // build-in java thing
+
+    //Java HTTPserver
     private final HttpServer server;
+
+    //Initializing our DataRespository
     private final DataRepository repository;
-    //from jackson library
-    private final ObjectMapper objectMapper = new ObjectMapper();
+
+    //Jackson library ObjectMapper
+    private final ObjectMapper objectMapper;
+
+    //HTTP status sodes
+    private static final int HTTP_OK = 200;
+    private static final int HTTP_NO_CONTENT = 204;
+    private static final int HTTP_BAD_REQUEST = 400;
+    private static final int HTTP_METHOD_NOT_ALLOWED = 405;
+    private static final int HTTP_INTERNAL_SERVER_ERROR = 500;
+
+    //Special value for no response body
+    private static final int RESPONSE_LENGTH_NONE = -1;
+
 
     public CustomHttpServer(final int serverPort, final DataRepository repository) throws IOException {
         this.repository = repository;
-        // settings for json mapper
-        objectMapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
-        objectMapper.enable(SerializationFeature.WRITE_DATES_WITH_ZONE_ID);
-        // it makes it work with local date time correctly
-        objectMapper.registerModule(new JavaTimeModule());
+        this.objectMapper = createConfiguredObjectMapper();
+
         HttpServer server = HttpServer.create(new InetSocketAddress(serverPort), 0);
-        // creates endpoint handler
-        server.createContext("/api", (exchange) -> {
+
+        //Setting up api path for endpoint handling
+        server.createContext("/api", exchange -> {
             try {
-                if (exchange.getRequestMethod().equalsIgnoreCase("OPTIONS")) {
-                    exchange.getResponseHeaders().add("Access-Control-Allow-Origin", "*");
-                    exchange.getResponseHeaders().add("Access-Control-Allow-Methods", "GET, OPTIONS");
-                    exchange.getResponseHeaders().add("Access-Control-Allow-Headers", "*");
-                    exchange.getResponseHeaders().add("Content-Type", "application/json");
-
-                    exchange.sendResponseHeaders(204, -1);
-                    return;
-                }
-
-                if (exchange.getRequestMethod().equals("GET")) {
-                    exchange.getResponseHeaders().add("Access-Control-Allow-Origin", "*");
-                    exchange.getResponseHeaders().add("Access-Control-Allow-Methods", "GET, OPTIONS");
-                    exchange.getResponseHeaders().add("Access-Control-Allow-Headers", "*");
-                    exchange.getResponseHeaders().add("Content-Type", "application/json");
-
-
-                    Map<String, List<String>> params = splitQuery(exchange.getRequestURI().getQuery());
-                    String startDateStr = params.get("startDate").getFirst();
-                    String endDateStr = params.get("endDate").getFirst();
-
-                    if (startDateStr == null || endDateStr == null) {
-                        exchange.sendResponseHeaders(400, -1);
-                    } else {
-                        //else block is executed if the query parameters
-                        // startDateStr endDateStr are not null
-                        // this block of code retrieves data
-                        // from the database(if there is something to retrieve), maps it to json,
-                        // writes the json to the output stream(a stream between http server and client)
-                        // and send json to out client
-                        List<DataDto> datas = repository.findBetweenDates(toDate(startDateStr), toDate(endDateStr));
-                        byte[] json = objectMapper.writeValueAsBytes(datas);
-                        exchange.sendResponseHeaders(200, json.length);
-                        OutputStream output = exchange.getResponseBody();
-                        output.write(json);
-                        output.flush();
-                    }
-                } else {
-                    exchange.sendResponseHeaders(405, -1);
+                switch (exchange.getRequestMethod()) {
+                    case "OPTIONS" -> handleOptionsRequest(exchange);
+                    case "GET" -> handleGetRequest(exchange);
+                    default -> exchange.sendResponseHeaders(HTTP_METHOD_NOT_ALLOWED, RESPONSE_LENGTH_NONE);
                 }
             } catch (Exception e) {
                 log.error(e.getMessage(), e);
-                exchange.sendResponseHeaders(500, -1);
+                exchange.sendResponseHeaders(HTTP_INTERNAL_SERVER_ERROR, RESPONSE_LENGTH_NONE);
             } finally {
                 exchange.close();
             }
         });
-        // one thread per request
+
+        //Assigning one thread per request
         server.setExecutor(Executors.newThreadPerTaskExecutor(
                 Thread.ofVirtual().name("http-server-", 0).factory()
         ));
         this.server = server;
     }
-    // to turn string(query parameter) to local date time
-    LocalDateTime toDate(String iso) {
+
+    //Switch-case OPTIONS Request
+    private void handleOptionsRequest(HttpExchange exchange) throws IOException {
+        addCorsHeaders(exchange);
+        exchange.sendResponseHeaders(HTTP_NO_CONTENT, RESPONSE_LENGTH_NONE);
+    }
+
+    //Switch-case GET Request
+    private void handleGetRequest(HttpExchange exchange) throws IOException {
+        addCorsHeaders(exchange);
+        Map<String, List<String>> params = splitQuery(exchange.getRequestURI().getQuery());
+
+        String startDateStr = getFirstOrNull(params, "startDate");
+        String endDateStr = getFirstOrNull(params, "endDate");
+
+        if (startDateStr == null || endDateStr == null) {
+            exchange.sendResponseHeaders(HTTP_BAD_REQUEST, RESPONSE_LENGTH_NONE);
+            return;
+        }
+
+        List<DataDto> dataList = repository.findBetweenDates(toDate(startDateStr), toDate(endDateStr));
+        byte[] json = objectMapper.writeValueAsBytes(dataList);
+        exchange.sendResponseHeaders(HTTP_OK, json.length);
+
+        try (OutputStream output = exchange.getResponseBody()) {
+            output.write(json);
+        }
+    }
+
+    //CORS (Cross-Origin Resource Sharing) setup
+    //We know wildcarding is bad practice, however for this it just makes the whole configuring easier
+    private void addCorsHeaders(HttpExchange exchange) {
+        exchange.getResponseHeaders().add("Access-Control-Allow-Origin", "*");
+        exchange.getResponseHeaders().add("Access-Control-Allow-Methods", "GET, OPTIONS");
+        exchange.getResponseHeaders().add("Access-Control-Allow-Headers", "*");
+        exchange.getResponseHeaders().add("Content-Type", "application/json");
+    }
+
+    private String getFirstOrNull(Map<String, List<String>> params, String key) {
+        List<String> values = params.get(key);
+        //Ternary expression, works like: if value exist then return that, if not then return null. "Compressed if-else statement"
+        return (values != null && !values.isEmpty()) ? values.get(0) : null;
+    }
+
+    //JSON Mapper setup
+    private static ObjectMapper createConfiguredObjectMapper() {
+        ObjectMapper mapper = new ObjectMapper();
+        mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+        mapper.enable(SerializationFeature.WRITE_DATES_WITH_ZONE_ID);
+        //Ensures it works off local time
+        mapper.registerModule(new JavaTimeModule());
+        return mapper;
+    }
+
+    //toString method for date, needs to happen for DB entry
+    private LocalDateTime toDate(String iso) {
         return OffsetDateTime.parse(iso).toLocalDateTime();
     }
+
     // puts query parameters in a map(key -- param name(everything before "="),
-// value -- list of values after "=")
+    // value -- list of values after "=")
     public static Map<String, List<String>> splitQuery(String query) {
         if (query == null || query.isEmpty()) {
             return Map.of();
@@ -112,14 +145,12 @@ public class CustomHttpServer extends Thread {
                 ));
     }
 
-
-    //called inside Thread.start() method
+    //Since we're extending thread, we're overriding thread.start() to ensure HTTPServer is ran on its own thread
     @Override
     public void run() {
         server.start();
     }
 
-    //used in App.java
     public static CustomHttpServer createAndStart(final int serverPort, final DataRepository repository) throws IOException {
         CustomHttpServer server = new CustomHttpServer(serverPort, repository);
         server.start();

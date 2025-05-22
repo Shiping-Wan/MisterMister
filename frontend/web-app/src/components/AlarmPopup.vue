@@ -1,3 +1,13 @@
+<template>
+  <!-- Warning Block with transition -->
+  <div class="banner">
+    <transition name="slide-fade">
+      <!-- To make the banner appears, disappears, or change -->
+      <div v-if="humidity < boundary" class="warning-block"> Humidity is Low!</div>
+    </transition>
+  </div>
+</template>
+
 <script>
 import mqtt from 'mqtt';
   export default {
@@ -39,18 +49,6 @@ import mqtt from 'mqtt';
   }
 };
 </script>
-<!-- Humidity and Boundary Display -->
-<template>
-  <!-- Warning Block with transition -->
-  <div class="banner">
-    <transition name="slide-fade">
-      <!-- To make the banner appears, disappears, or change -->
-      <div v-if="humidity < boundary" class="warning-block"> Humidity is Low!</div>
-    </transition>
-  </div>
-</template>
-
-
 
 <!-- Only apply this style to elements in this Vue component. Don’t affect other components. -->
 <style scoped>

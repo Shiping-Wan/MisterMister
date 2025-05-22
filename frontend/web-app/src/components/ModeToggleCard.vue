@@ -1,8 +1,3 @@
-<script setup>
-import ModeToggle from "./ModeToggle.vue";
-
-</script>
-
 <template>
     <div class="ModeToggleCard">
         <div class="ModeToggleCard-Settings">
@@ -10,6 +5,11 @@ import ModeToggle from "./ModeToggle.vue";
         </div>
     </div>
 </template>
+
+<script setup>
+import ModeToggle from "./ModeToggle.vue";
+
+</script>
 
 <style>
 .ModeToggleCard {
@@ -29,6 +29,8 @@ import ModeToggle from "./ModeToggle.vue";
   flex-direction: column;     
   flex: 1;                    
 }
+
+
 .ModeToggleCard-Settings{
     margin: 5px;
     width: 150px;

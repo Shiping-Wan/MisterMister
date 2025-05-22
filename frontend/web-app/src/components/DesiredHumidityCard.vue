@@ -1,3 +1,18 @@
+<template>
+  <div class="desired-humidity-card">
+    <h3>Please enter the desired humidity:</h3>
+    <div class="input-row">
+      <!-- v-model connects the input to the reactive variable -->
+      <input type="number" v-model="humidity" placeholder="0-100" />
+      <!-- @click means every type a click on the button is detected the function "updateHumidity" will be invoked -->
+      <button @click="updateHumidity">Enter</button>
+    </div>
+    <!-- The reactive variable "message" will have a static class "message" and an additional class "messageType"-->
+    <!-- The variable's state depends on both classes. The "message" class decides the content of the variable and the "messageType" class changes the style of the variable-->
+    <p class="message" :class="messageType">{{ message }}</p>
+  </div>
+</template>
+
 <script setup>
 import { ref } from "vue";
 import mqtt from "mqtt";
@@ -23,21 +38,6 @@ function updateHumidity() {
   }
 }
 </script>
-
-<template>
-  <div class="desired-humidity-card">
-    <h3>Please enter the desired humidity:</h3>
-    <div class="input-row">
-      <!-- v-model connects the input to the reactive variable -->
-      <input type="number" v-model="humidity" placeholder="0-100" />
-      <!-- @click means every type a click on the button is detected the function "updateHumidity" will be invoked -->
-      <button @click="updateHumidity">Enter</button>
-    </div>
-    <!-- The reactive variable "message" will have a static class "message" and an additional class "messageType"-->
-    <!-- The variable's state depends on both classes. The "message" class decides the content of the variable and the "messageType" class changes the style of the variable-->
-    <p class="message" :class="messageType">{{ message }}</p>
-  </div>
-</template>
 
 <!-- Scoped style only affects the current component -->
 <style scoped>

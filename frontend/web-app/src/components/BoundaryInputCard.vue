@@ -1,9 +1,3 @@
-<!-- <script setup> automatically makes it available in our HTML part (<template>), so we don’t need to register it manually -->
-<script setup>
-import BoundaryInput from "./BoundaryInput.vue";
-
-</script>
-
 <template>
     <div class="BoundaryInputCard">
         <div class="BoundaryInput-Settings">
@@ -11,6 +5,12 @@ import BoundaryInput from "./BoundaryInput.vue";
         </div>
     </div>
 </template>
+
+<!-- <script setup> automatically makes it available in our HTML part (<template>), so we don’t need to register it manually -->
+<script setup>
+import BoundaryInput from "./BoundaryInput.vue";
+
+</script>
 
 <style>
 .BoundaryInputCard {

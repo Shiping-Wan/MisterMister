@@ -17,7 +17,7 @@
 
 import ApexCharts from 'vue3-apexcharts';
 import { ref } from 'vue';
-import { getPosts } from '@/helpers/HttpClient.ts';
+import { getPosts } from '@/clients/HttpClient';
 
 const startDate = ref('');
 const endDate = ref('');

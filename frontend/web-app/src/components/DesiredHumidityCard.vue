@@ -15,23 +15,18 @@
 
 <script setup>
 import { ref } from "vue";
-import mqtt from "mqtt";
+import { publishDesiredHumidity } from '@/clients/MqttClient'
 
 // Create reactive variables. Reactive variable updates the UI automatically when the value of the variable changes.
 const humidity = ref("");
 const message = ref("");
 const messageType = ref("");
 
-// Publish via 8083 port but subscribe on 1883 port. Port 1883 is for standalone MQTT clients (like our Wio Terminal).
-// Port 8083 is for MQTT over WebSockets. Under the hood, both ports use a different protocol.
-const mqttClient = mqtt.connect("ws://broker.emqx.io:8083/mqtt");
-
 function updateHumidity() {
   if (0 <= humidity.value && humidity.value <= 100 && Number.isInteger(humidity.value)) {
     message.value = "The desired humidity is set to " + humidity.value + "%";
     messageType.value = "success";
-    // Convert the number to string to fit the MQTT message format.
-    mqttClient.publish("mistermister/topic/desired", humidity.value.toString());
+    publishDesiredHumidity(humidity.value);
   } else {
     message.value = "The update on desired humidity failed, please try again!";
     messageType.value = "fail";

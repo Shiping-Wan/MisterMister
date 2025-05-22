@@ -31,16 +31,13 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
-import mqtt from 'mqtt'
+import { store } from '@/store/store'
+import { publishLowerBoundary, client } from '@/clients/MqttClient'
 
 // Reactive variables (work like data() in old style)
 const assignedValue = ref('')
 const BoundaryText = ref('')
 const isValid = ref(false)
-const mqttTopic = 'mistermister/topic/boundary'
-const mqttBroker = 'wss://broker.emqx.io:8084/mqtt'
-
-const mqttClient = mqtt.connect(mqttBroker)
 
 // Validate number input
 function validateInput() {
@@ -57,8 +54,9 @@ function validateInput() {
 
 // Send value to MQTT
 function assignValue() {
-  if (mqttClient && mqttClient.connected && isValid.value) {
-    mqttClient.publish(mqttTopic, String(assignedValue.value))
+  if (client && client.connected && isValid.value) {
+    store.setLowerBoundary(assignedValue.value)
+    publishLowerBoundary(assignedValue.value)
     BoundaryText.value = assignedValue.value
     assignedValue.value = 'Successfully Sent : ' + BoundaryText.value
     console.log(`Assigned Value Sent: ${BoundaryText.value}`)

@@ -32,7 +32,7 @@ public class CustomHttpServer extends Thread {
     //Jackson library ObjectMapper
     private final ObjectMapper objectMapper;
 
-    //HTTP status sodes
+    //HTTP status codes
     private static final int HTTP_OK = 200;
     private static final int HTTP_NO_CONTENT = 204;
     private static final int HTTP_BAD_REQUEST = 400;

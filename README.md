@@ -102,27 +102,32 @@ The project is built using:
 # Project Members
 **Bohdan Ryzhylo**
 
-*I worked with this and that!*
+Contributions towards frontend and Wio terminal.
+ - Primarily frontend design and feature developement.
 
 ---
 **Sebastian Vingård Larsson**
 
-*I worked with this and that!*
+Contributions towards backend, frontend and architecture.
+ - Primarily WebSocket service, MQTT communication, Wi-Fi support, Backend Refactor, Software Architecture diagram and Sprint log documentation.
 
 ---
 **Shiping Wan**
 
-*I worked with this and that!*
+Contributions towards frontend, backend aswell as documentation.
+ - Primarily Pipeline, documentation and feature developement.
 
 ---
 **Ulyana Dranitsa** 
 
-*I worked with this and that!*
+Contributions towards backend, frontend and database.
+ - Primarily Database, http service and feature developement.
 
 ---
 **Ville Vikingsson**
 
-*I worked with this and that!*
+Contribution backend, frontend, Wio terminal and documentation.
+ - Primarily Feature developement, frontend refactoring and README documentation.
 
 ---
 # Demo Video

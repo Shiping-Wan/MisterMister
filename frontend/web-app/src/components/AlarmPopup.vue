@@ -1,56 +1,29 @@
-<script>
-import mqtt from 'mqtt';
-  export default {
-  data() {
-    return {
-      humidity: null,
-      boundary: null,
-      client: null
-    };
-  },
-  mounted() {
-    // Connect to EMQX WebSocket endpoint
-    this.client = mqtt.connect('wss://broker.emqx.io:8084/mqtt');
-
-    this.client.on('connect', () => {
-      console.log('Connected to EMQX');
-
-      // Subscribe to your topics
-      this.client.subscribe('mistermister/topic/humidity', (err) => {
-        if (!err) console.log('Subscribed to humidity');
-      });
-      this.client.subscribe('mistermister/topic/boundary', (err) => {
-        if (!err) console.log('Subscribed to boundary');
-      });
-    });
-
-    this.client.on('message', (topic, message) => {
-      const value = parseFloat(message.toString());
-      
-      if (topic === 'mistermister/topic/humidity') {
-        this.humidity = value;
-      } else if (topic === 'mistermister/topic/boundary') {
-        this.boundary = value;
-      }
-    });
-  },
-  beforeUnmount() {
-    if (this.client) this.client.end();
-  }
-};
-</script>
-<!-- Humidity and Boundary Display -->
 <template>
   <!-- Warning Block with transition -->
   <div class="banner">
     <transition name="slide-fade">
       <!-- To make the banner appears, disappears, or change -->
-      <div v-if="humidity < boundary" class="warning-block"> Humidity is Low!</div>
+      <div v-if="store.humidity < store.lowerBoundary" class="warning-block">Humidity is Low!</div>
     </transition>
   </div>
 </template>
 
+<script>
+import { store } from '@/store/store'
 
+  export default {
+  setup() {
+    return { store }
+  },
+  data() {
+    return {
+      humidity: null,
+      boundary: null,
+      client: null,
+    }
+  }
+};
+</script>
 
 <!-- Only apply this style to elements in this Vue component. Don’t affect other components. -->
 <style scoped>

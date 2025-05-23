@@ -14,7 +14,7 @@ import AlarmPopup from "./components/AlarmPopup.vue"
 import Chart from "./components/DatesSelectionForm.vue"
 
 import "./assets/base.css"
-import './helpers/WSClient.ts'
+import './clients/WSClient.ts'
 </script>
 
 <style>

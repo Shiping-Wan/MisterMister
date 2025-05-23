@@ -1,3 +1,12 @@
+<template>
+  <div class="cardContainer">
+    <Card v-for="topic in filteredTopics" :topic="topic"/> <!-- vue for-each loop that creates one Card component for each topic stored in the filteredTopics array in store.ts -->
+    <ModeToggleCard/>
+    <DesiredHumidityCard/>
+    <BoundaryInputCard/>
+  </div>
+</template>
+
 <script setup>
 import Card from "./Card.vue";
 import { topics } from "@/store/store";
@@ -10,15 +19,6 @@ import BoundaryInputCard from "./BoundaryInputCard.vue";
 const filteredTopics = topics.slice(0, 2);
 
 </script>
-
-<template>
-  <div class="cardContainer">
-    <Card v-for="topic in filteredTopics" :topic="topic"/> <!-- vue for-each loop that creates one Card component for each topic stored in the filteredTopics array in store.ts -->
-    <ModeToggleCard/>
-    <DesiredHumidityCard/>
-    <BoundaryInputCard/>
-  </div>
-</template>
 
 <style>
 .cardContainer {

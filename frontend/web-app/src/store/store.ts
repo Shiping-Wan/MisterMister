@@ -12,9 +12,13 @@ export type DataWithDate = Data & {
 export const store = reactive({
     temperature: "xx",
     humidity: "xx.x",
+    lowerBoundary: 0,
     changeValue({temperature, humidity}: Data) {
         this.temperature = temperature.toString();
         this.humidity = humidity.toString();
+    },
+    setLowerBoundary(lowerBoundary: number) {
+        this.lowerBoundary = lowerBoundary;
     }
 })
 

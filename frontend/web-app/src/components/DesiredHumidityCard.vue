@@ -1,31 +1,5 @@
-<script setup>
-import { ref } from "vue";
-import mqtt from "mqtt";
-
-// Create reactive variables. Reactive variable updates the UI automatically when the value of the variable changes.
-const humidity = ref("");
-const message = ref("");
-const messageType = ref("");
-
-// Publish via 8083 port but subscribe on 1883 port. Port 1883 is for standalone MQTT clients (like our Wio Terminal).
-// Port 8083 is for MQTT over WebSockets. Under the hood, both ports use a different protocol.
-const mqttClient = mqtt.connect("ws://broker.emqx.io:8083/mqtt");
-
-function updateHumidity() {
-  if (0 <= humidity.value && humidity.value <= 100 && Number.isInteger(humidity.value)) {
-    message.value = "The desired humidity is set to " + humidity.value + "%";
-    messageType.value = "success";
-    // Convert the number to string to fit the MQTT message format.
-    mqttClient.publish("mistermister/topic/desired", humidity.value.toString());
-  } else {
-    message.value = "The update on desired humidity failed, please try again!";
-    messageType.value = "fail";
-  }
-}
-</script>
-
 <template>
-  <div class="desired-humidity-card">
+  <div class="smallCard">
     <h3>Please enter the desired humidity:</h3>
     <div class="input-row">
       <!-- v-model connects the input to the reactive variable -->
@@ -39,23 +13,30 @@ function updateHumidity() {
   </div>
 </template>
 
-<!-- Scoped style only affects the current component -->
-<style scoped>
-.desired-humidity-card {
-  height: 100px;
-  min-width: 420px;
-  max-width: 500px;
-  margin: 20px;
-  box-shadow: -10px 10px 16px rgba(0, 0, 0, 0.2);
-  border: 2px solid var(--color-black);
-  border-radius: 12px;     /* Bend border in corners */
-  background-color: var(--color-silver);
-  color: var(--color-black);
-  display: flex;
-  flex-direction: column;   /* Stack elements vertically */
-  flex: 1;
-}
+<script setup>
+import { ref } from "vue";
+import { publishDesiredHumidity } from '@/clients/MqttClient'
 
+// Create reactive variables. Reactive variable updates the UI automatically when the value of the variable changes.
+const humidity = ref("");
+const message = ref("");
+const messageType = ref("");
+
+function updateHumidity() {
+  if (0 <= humidity.value && humidity.value <= 100 && Number.isInteger(humidity.value)) {
+    message.value = "The desired humidity is set to " + humidity.value + "%";
+    messageType.value = "success";
+    publishDesiredHumidity(humidity.value);
+  } else {
+    message.value = "The update on desired humidity failed, please try again!";
+    messageType.value = "fail";
+  }
+}
+</script>
+
+<!-- Scoped style only affects the current component -->
+ <style src="@/assets/smallCard.css"></style>
+<style scoped>
 .input-row {
   display: flex;
   align-items: center;

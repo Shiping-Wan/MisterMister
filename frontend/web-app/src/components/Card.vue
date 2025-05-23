@@ -1,11 +1,3 @@
-<script setup>
-import { store } from '@/store/store'
-
-defineProps({
-  topic: String
-})
-</script>
-
 <template>
   <div class="card">
     <div>
@@ -29,6 +21,14 @@ defineProps({
     </div>
   </div>
 </template>
+
+<script setup>
+import { store } from '@/store/store'
+
+defineProps({
+  topic: String
+})
+</script>
 
 <style>
 .card {

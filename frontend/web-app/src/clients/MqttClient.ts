@@ -6,6 +6,7 @@ import mqtt from 'mqtt';
 export const client = mqtt.connect('wss://broker.emqx.io:8084/mqtt');
 const TOPIC_BOUNDARY = 'mistermister/topic/boundary';
 const TOPIC_DESIRED = 'mistermister/topic/desired';
+const TOPIC_MODE = 'mistermister/topic/mode';
 
 client.on('connect', () => {
     console.log("Connected to EMQX broker.");
@@ -18,3 +19,7 @@ export function publishLowerBoundary(boundary: number) {
 export function publishDesiredHumidity(desired: number) {
     client.publish(TOPIC_DESIRED, desired.toString())
 };
+
+export function publishMode(mode: string) {
+    client.publish(TOPIC_MODE, mode)
+}

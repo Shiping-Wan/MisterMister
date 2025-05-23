@@ -27,7 +27,7 @@
 </template>
 
 <script>
-import mqtt from 'mqtt'
+import { publishMode, client } from '@/clients/MqttClient'
 
 // In Vue, export default is used to export the component object so other parts of your app can use it
 export default {
@@ -36,9 +36,7 @@ export default {
     return {
       // it returns this obj to Vue itself
       isChecked: false, // This will control if the mode is Automatic or Manual
-      client: null,
-      mqttTopic: 'mistermister/topic/mode',
-      mqttBroker: 'wss://broker.emqx.io:8084/mqtt',
+      client: null
     }
   },
   // computed properties are like "smart variables"
@@ -52,18 +50,14 @@ export default {
   // It's like a "when ready, do this" block
   // It happens automatically and asynchronously (doesn't block other things)
   mounted() {
-    this.client = mqtt.connect(this.mqttBroker)
-    this.client.on('connect', () => {
-      console.log('Connected to MQTT')
-    })
-    this.client.publish(this.mqttTopic, 'false')
+    publishMode('false')
   },
   // methods: for creating own methods
   methods: {
     toggleMode() {
-      if (this.client && this.client.connected) {
+      if (client && client.connected) {
         const msg = this.isChecked ? 'true' : 'false'
-        this.client.publish(this.mqttTopic, msg)
+        publishMode(msg)
         console.log(`MQTT Message Sent: ${msg}`)
       } else {
         console.error('MQTT Connection Lost!')

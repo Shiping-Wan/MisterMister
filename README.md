@@ -1,6 +1,7 @@
 ![Horizontal brand image](repoassets/header_image.jpg)
 
-[[__TOC__]]
+# Table of Contents
+[[_TOC_]]
 
 # What is MisterMister?
 MisterMister is a humidifying system designed to make caring for and monitoring your plants easier. Placing the microcontroller and its sensors in your greenhouse will enable you to control the humidity from an intuitive GUI. What's more, you will gain a deeper understanding of how the climate in your greenhouse behaves by viewing graphs that plot the temperature and humidity over a period of time.

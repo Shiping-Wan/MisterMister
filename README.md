@@ -147,7 +147,7 @@ The project is built using:
 **Bohdan Ryzhylo**
 
 Contributed to frontend and Wio terminal.
- - Primarily frontend design and feature developement.
+ - Primarily frontend design and feature development.
 
 ---
 **Sebastian Vingård Larsson**
@@ -159,18 +159,18 @@ Contributed to backend, frontend and architecture.
 **Shiping Wan**
 
 Contributed to frontend, backend aswell as documentation.
- - Primarily Pipeline, documentation and feature developement.
+ - Primarily Pipeline, documentation and feature development.
 
 ---
 **Ulyana Dranitsa** 
 
 Contributed to backend, frontend and database.
- - Primarily Database, http service and feature developement.
+ - Primarily Database, http service and feature development.
 
 ---
 **Ville Vikingsson**
 
 Contributed to backend, frontend, Wio terminal and documentation.
- - Primarily Feature developement, frontend refactoring and README documentation.
+ - Primarily Feature development, frontend refactoring and README documentation.
 
 ---
